@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Punyawee Anunpattana — Research Fellow at CHILL · Augmented Human Lab, NUS. Learning Science, Human-AI Interaction, and Educational Technology.">
   <title>Punyawee Anunpattana</title>
-  <link rel="stylesheet" href="style.css?v=ab1-1">
+  <link rel="stylesheet" href="style.css?v=ab1-2">
 </head>
 <body>
   <!-- Shared stroke icons, used as <use href="#i-…"/> -->
@@ -18,6 +18,9 @@
     <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-brew" viewBox="0 0 24 24"><path d="M8 3h4l2 7M5 7h14M6 7l2 14h8l2-14M7 12h10"/></symbol>
+    <!-- A coffee cup from above: saucer, cup, coffee -->
+    <symbol id="t-cup" viewBox="0 0 400 400"><circle cx="200" cy="200" r="196" fill="var(--sauc)"/><g class="sh"><path d="m296 268 44 40" stroke="var(--cup)" stroke-width="30" stroke-linecap="round"/><circle cx="200" cy="200" r="128" fill="var(--cup)"/></g><circle cx="200" cy="200" r="115" fill="var(--paper)"/></symbol>
+    <symbol id="t-brew" viewBox="0 0 400 400"><circle cx="200" cy="200" r="115" fill="var(--cof)"/><circle cx="200" cy="200" r="110" fill="none" stroke="var(--crema)" stroke-width="9"/></symbol>
     <symbol id="i-bean" viewBox="0 0 24 32"><ellipse cx="12" cy="16" rx="8" ry="12" transform="rotate(25 12 16)"/><path d="M16 5c-8 5 1 15-8 22"/></symbol>
   </svg>
 
@@ -108,59 +111,72 @@
         <button class="comp" type="button" aria-label="Tap Bell for a thought" data-i18n-aria="chapter.tap" disabled><span class="pose"><img src="bell.webp" alt="" width="605" height="942"><img src="bell-coffee.webp" alt="" width="562" height="786"></span></button>
       </header>
       <div class="w body">
-        <!-- body:research -->
-        <div class="legacy section editorial-chapter">
-<!-- ─── Split: keyword cloud (left) + description (right) ──── -->
-      <div class="research-body">
-      <div class="research-map"><p class="cloud-hint" data-i18n="cloud.hint">Choose a field. Follow the connected ideas.</p><div class="kw-cloud" id="kw-cloud" aria-label="Research areas — choose a field to explore" data-i18n-aria="cloud.label">
-
-        <button class="kw-pill kw-field" data-field="ai" type="button" data-i18n="research.ai-learning">AI-Driven Adaptive Learning</button>
-        <span class="kw-pill kw-tag" data-field="game" data-i18n="cloud.tag.0">Challenge-Based</span>
-        <span class="kw-pill kw-tag" data-field="entertainment" data-i18n="cloud.tag.1">Game Refinement</span>
-        <span class="kw-pill kw-tag" data-field="ai" data-i18n="cloud.tag.2">Machine Learning</span>
-        <button class="kw-pill kw-field" data-field="game" type="button" data-i18n="research.gamification">Gamification in Education</button>
-        <span class="kw-pill kw-tag" data-field="entertainment" data-i18n="cloud.tag.3">Player Experience</span>
-        <span class="kw-pill kw-tag" data-field="ai" data-i18n="cloud.tag.4">Personalization</span>
-        <span class="kw-pill kw-tag" data-field="edtech" data-i18n="cloud.tag.5">Micro-learning</span>
-        <span class="kw-pill kw-tag" data-field="game" data-i18n="cloud.tag.6">Engagement</span>
-        <button class="kw-pill kw-field" data-field="entertainment" type="button" data-i18n="research.entertainment">Entertainment Computing</button>
-        <span class="kw-pill kw-tag" data-field="ai" data-i18n="cloud.tag.7">Adaptive Quiz</span>
-        <span class="kw-pill kw-tag" data-field="edtech" data-i18n="cloud.tag.8">Human-AI Interaction</span>
-        <span class="kw-pill kw-tag" data-field="game" data-i18n="cloud.tag.9">Kahoot</span>
-        <span class="kw-pill kw-tag" data-field="entertainment" data-i18n="cloud.tag.10">Mathematical Models</span>
-        <button class="kw-pill kw-field kw-field--current" data-field="edtech" type="button" data-i18n="research.edtech">AI-powered Educational Technology</button>
-        <span class="kw-pill kw-tag" data-field="ai" data-i18n="cloud.tag.11">Knowledge Recommender</span>
-        <span class="kw-pill kw-tag" data-field="edtech" data-i18n="cloud.tag.12">Learning Science</span>
-        <span class="kw-pill kw-tag" data-field="entertainment" data-i18n="cloud.tag.13">Game Informatics</span>
-        <span class="kw-pill kw-tag" data-field="ai" data-i18n="cloud.tag.14">LLM</span>
-        <span class="kw-pill kw-tag" data-field="edtech" data-i18n="cloud.tag.15">Adult Education</span>
-        <span class="kw-pill kw-tag" data-field="game" data-i18n="cloud.tag.16">Game-Based Learning</span>
-        <span class="kw-pill kw-tag" data-field="edtech" data-i18n="cloud.tag.17">Continuing Education</span>
-        <span class="kw-pill kw-tag" data-field="entertainment" data-i18n="cloud.tag.18">Entertainment Value</span>
-        <span class="kw-pill kw-tag" data-field="edtech" data-i18n="cloud.tag.19">Lifestyle Integration</span>
-
-      </div><button class="cloud-reset" type="button" data-i18n="cloud.reset" hidden>Show all connections</button></div>
-
-      <!-- Description panel — right column on desktop -->
-      <div class="kw-desc-panel" id="kw-desc-panel" aria-live="polite">
-
-        <p class="kw-desc-empty" data-i18n="research.empty">Pick a field to see what's brewing.</p>
-        <div class="kw-desc" data-field="ai"><h3 data-i18n="research.ai-learning">AI-Driven Adaptive Learning</h3><p><span data-i18n="chapter.research.ai">Learning that adapts to each learner, with quizzes and personalised feedback.</span></p><details class="story-fold research-fold"><summary><span data-i18n="chapter.research.notes">Research notes</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content">
-          <p data-i18n="chapter.research.detail.0">Developing adaptive quiz systems and personalised learning experiences that respond to individual learners in real time — combining machine learning with insights from educational psychology to improve outcomes at scale.</p>
-        </div></details><a class="story-link" href="#publications" data-story-link><span data-i18n="chapter.research.papers">See the published work</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-        <div class="kw-desc" data-field="game"><h3 data-i18n="research.gamification">Gamification in Education</h3><p><span data-i18n="chapter.research.game">Using challenge and play to make classroom quizzes more engaging.</span></p><details class="story-fold research-fold"><summary><span data-i18n="chapter.research.notes">Research notes</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content">
-          <p data-i18n="chapter.research.detail.1">Examining how challenge-based gamification mechanics can transform classroom quizzing into engaging, rewarding experiences. Published research demonstrates significant gains in student engagement and knowledge retention.</p>
-        </div></details><a class="story-link" href="#publications" data-story-link><span data-i18n="chapter.research.papers">See the published work</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-        <div class="kw-desc" data-field="entertainment"><h3 data-i18n="research.entertainment">Entertainment Computing</h3><p><span data-i18n="chapter.research.entertainment">Exploring what makes games enjoyable through game refinement theory.</span></p><details class="story-fold research-fold"><summary><span data-i18n="chapter.research.notes">Research notes</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content">
-          <p data-i18n="chapter.research.detail.2">Applying game refinement theory and signal-processing models to measure and optimise the entertainment value of games — linking player experience to mathematical properties of game structure and design.</p>
-        </div></details><a class="story-link" href="#publications" data-story-link><span data-i18n="chapter.research.papers">See the published work</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-        <div class="kw-desc" data-field="edtech"><h3 data-i18n="research.edtech">AI-powered Educational Technology</h3><p><span data-i18n="chapter.research.edtech">Bringing AI-powered micro-learning into everyday life and work.</span></p><details class="story-fold research-fold"><summary><span data-i18n="chapter.research.notes">Research notes</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content">
-          <p data-i18n="chapter.research.detail.3">Conducting and leading a strategic research-and-translation project — developing an AI-powered lifestyle-integrated micro-learning app for continuing education that meets adult learners in the flow of life and work.</p>
-        </div></details><a class="story-link" href="#publications" data-story-link><span data-i18n="chapter.research.papers">See the published work</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-      </div><!-- /kw-desc-panel -->
-      </div><!-- /research-body -->
+        <div class="rs">
+          <div>
+            <p class="hintl" data-i18n="cloud.hint">Choose a field. Follow the connected ideas.</p>
+            <div class="cloud" role="group" aria-label="Research areas — choose a field to explore" data-i18n-aria="cloud.label">
+              <button class="kf" type="button" data-field="ai" disabled data-i18n="research.ai-learning">AI-Driven Adaptive Learning</button>
+              <span class="kt" data-field="game" data-i18n="cloud.tag.0">Challenge-Based</span>
+              <span class="kt" data-field="entertainment" data-i18n="cloud.tag.1">Game Refinement</span>
+              <span class="kt" data-field="ai" data-i18n="cloud.tag.2">Machine Learning</span>
+              <button class="kf" type="button" data-field="game" disabled data-i18n="research.gamification">Gamification in Education</button>
+              <span class="kt" data-field="entertainment" data-i18n="cloud.tag.3">Player Experience</span>
+              <span class="kt" data-field="ai" data-i18n="cloud.tag.4">Personalization</span>
+              <span class="kt" data-field="edtech" data-i18n="cloud.tag.5">Micro-learning</span>
+              <span class="kt" data-field="game" data-i18n="cloud.tag.6">Engagement</span>
+              <button class="kf" type="button" data-field="entertainment" disabled data-i18n="research.entertainment">Entertainment Computing &amp; Game Informatics</button>
+              <span class="kt" data-field="ai" data-i18n="cloud.tag.7">Adaptive Quiz</span>
+              <span class="kt" data-field="edtech" data-i18n="cloud.tag.8">Human-AI Interaction</span>
+              <span class="kt" data-field="game" data-i18n="cloud.tag.9">Kahoot</span>
+              <span class="kt" data-field="entertainment" data-i18n="cloud.tag.10">Mathematical Models</span>
+              <button class="kf" type="button" data-field="edtech" disabled data-i18n="research.edtech">AI-powered Educational Technology</button>
+              <span class="kt" data-field="ai" data-i18n="cloud.tag.11">Knowledge Recommender</span>
+              <span class="kt" data-field="edtech" data-i18n="cloud.tag.12">Learning Science</span>
+              <span class="kt" data-field="entertainment" data-i18n="cloud.tag.13">Game Informatics</span>
+              <span class="kt" data-field="ai" data-i18n="cloud.tag.14">LLM</span>
+              <span class="kt" data-field="edtech" data-i18n="cloud.tag.15">Adult Education</span>
+              <span class="kt" data-field="game" data-i18n="cloud.tag.16">Game-Based Learning</span>
+              <span class="kt" data-field="edtech" data-i18n="cloud.tag.17">Continuing Education</span>
+              <span class="kt" data-field="entertainment" data-i18n="cloud.tag.18">Entertainment Value</span>
+              <span class="kt" data-field="edtech" data-i18n="cloud.tag.19">Lifestyle Integration</span>
+            </div>
+            <button class="lnk rst" type="button" hidden data-i18n="cloud.reset">Show all connections</button>
+          </div>
+          <div class="desc" aria-live="polite">
+            <svg class="tc mug" viewBox="0 0 400 400" aria-hidden="true">
+              <use href="#t-cup"/><g class="brew"><use href="#t-brew"/></g>
+              <g class="art" data-field="ai"><path d="M200 104c74 44 84 128 0 190-84-62-74-146 0-190Z" fill="var(--milk)"/><path d="M200 132v158M200 160c-14-2-24-8-30-18M200 160c14-2 24-8 30-18M200 188c-22-3-38-13-46-28M200 188c22-3 38-13 46-28M200 218c-28-3-46-16-54-34M200 218c28-3 46-16 54-34M200 248c-24-2-42-14-52-32M200 248c24-2 42-14 52-32M200 274c-14-2-26-10-36-24M200 274c14-2 26-10 36-24" fill="none" stroke="var(--cof)" stroke-width="7" stroke-linecap="round"/></g>
+              <g class="art" data-field="game"><path d="M200 276C108 206 124 142 166 142c20 0 34 16 34 34 0-18 14-34 34-34 42 0 58 64-34 134Z" fill="var(--milk)"/></g>
+              <g class="art" data-field="entertainment"><path d="M200 172c-26-8-34-24-30-42 12 0 24 6 30 16 6-10 18-16 30-16 4 18-4 34-30 42ZM200 222c-42-6-60-28-58-58 24 0 46 8 58 24 12-16 34-24 58-24 2 30-16 52-58 58ZM200 282c-52-10-74-38-70-72 28 2 56 12 70 30 14-18 42-28 70-30 4 34-18 62-70 72Z" fill="var(--milk)"/></g>
+              <g class="art" data-field="edtech"><path d="M200 200c8-10 24 0 18 14-8 18-38 14-44-6-8-28 20-50 48-42 38 10 46 56 20 82-34 34-94 18-106-28-10-40 12-76 44-90" fill="none" stroke="var(--milk)" stroke-width="13" stroke-linecap="round"/></g>
+            </svg>
+            <p class="emp" data-i18n="research.empty">Pick a field to see what’s brewing.</p>
+            <div class="dd" data-field="ai">
+              <h2 data-i18n="research.ai-learning">AI-Driven Adaptive Learning</h2>
+              <p class="sh" data-i18n="chapter.research.ai">Learning that adapts to each learner, with quizzes and personalised feedback.</p>
+              <details class="notes"><summary class="foldb"><span data-i18n="chapter.research.notes">Research notes</span><svg class="i plus" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="lo" data-i18n="chapter.research.detail.0">Developing adaptive quiz systems and personalised learning experiences that respond to individual learners in real time — combining machine learning with insights from educational psychology to improve outcomes at scale.</p></details>
+              <a class="lnk go" href="#publications"><span data-i18n="chapter.research.papers">See the published work</span><svg class="i arr" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="dd" data-field="game">
+              <h2 data-i18n="research.gamification">Gamification in Education</h2>
+              <p class="sh" data-i18n="chapter.research.game">Using challenge and play to make classroom quizzes more engaging.</p>
+              <details class="notes"><summary class="foldb"><span data-i18n="chapter.research.notes">Research notes</span><svg class="i plus" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="lo" data-i18n="chapter.research.detail.1">Examining how challenge-based gamification mechanics can transform classroom quizzing into engaging, rewarding experiences. Published research demonstrates significant gains in student engagement and knowledge retention.</p></details>
+              <a class="lnk go" href="#publications"><span data-i18n="chapter.research.papers">See the published work</span><svg class="i arr" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="dd" data-field="entertainment">
+              <h2 data-i18n="research.entertainment">Entertainment Computing &amp; Game Informatics</h2>
+              <p class="sh" data-i18n="chapter.research.entertainment">Exploring what makes games enjoyable through game refinement theory.</p>
+              <details class="notes"><summary class="foldb"><span data-i18n="chapter.research.notes">Research notes</span><svg class="i plus" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="lo" data-i18n="chapter.research.detail.2">Applying game refinement theory and signal-processing models to measure and optimise the entertainment value of games — linking player experience to mathematical properties of game structure and design.</p></details>
+              <a class="lnk go" href="#publications"><span data-i18n="chapter.research.papers">See the published work</span><svg class="i arr" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="dd" data-field="edtech">
+              <h2 data-i18n="research.edtech">AI-powered Educational Technology</h2>
+              <p class="sh" data-i18n="chapter.research.edtech">Bringing AI-powered micro-learning into everyday life and work.</p>
+              <details class="notes"><summary class="foldb"><span data-i18n="chapter.research.notes">Research notes</span><svg class="i plus" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="lo" data-i18n="chapter.research.detail.3">Conducting and leading a strategic research-and-translation project — developing an AI-powered lifestyle-integrated micro-learning app for continuing education that meets adult learners in the flow of life and work.</p></details>
+              <a class="lnk go" href="#publications"><span data-i18n="chapter.research.papers">See the published work</span><svg class="i arr" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
         </div>
-        <!-- /body:research -->
         <a class="nextb go" href="#publications"><span class="d" data-i18n="section.publications">Publications</span><svg class="i arr" width="56" height="56" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
@@ -177,27 +193,48 @@
         <button class="comp" type="button" aria-label="Tap Bell for a thought" data-i18n-aria="chapter.tap" disabled><span class="pose"><img src="bell.webp" alt="" width="605" height="942"><img src="bell-coffee.webp" alt="" width="562" height="786"></span></button>
       </header>
       <div class="w body">
-        <!-- body:publications -->
-        <div class="legacy section editorial-chapter">
-<div class="paper-tools" hidden><div class="paper-filters" role="group" aria-label="Filter publications" data-i18n-aria="papers.filter"><button type="button" class="paper-filter" data-era="all" aria-pressed="true" data-i18n="papers.all">All papers</button><button type="button" class="paper-filter" data-era="recent" aria-pressed="false">2020–2023</button><button type="button" class="paper-filter" data-era="early" aria-pressed="false">2016–2019</button></div><p class="paper-result" role="status" aria-live="polite"></p></div><div class="pub-list">
-
-        <details class="story-fold paper-entry paper-feature" data-era="recent"><summary><span class="pub-year">2023</span><p class="pub-title">Objectivity and subjectivity in variation of multiple choice questions: Linking the theoretical concepts using motion in mind</p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="pub-meta"><span class="pub-authors">Khalid M.N.A., Iida H.</span><span class="pub-cite">9 cited</span></p></div></details>
-
-        <details class="story-fold paper-entry" data-era="recent"><summary><span class="pub-year">2021</span><p class="pub-title">Capturing potential impact of challenge-based gamification on gamified quizzing in the classroom</p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="pub-meta"><span class="pub-authors">Khalid M.N.A., Iida H., Inchamnan W.</span><span class="pub-cite">78 cited</span></p></div></details>
-
-        <details class="story-fold paper-entry" data-era="early"><summary><span class="pub-year">2019</span><p class="pub-title">User-centered entertainment factors for platform transformation and game development</p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="pub-meta"><span class="pub-authors">Khalid M.N.A., Iida H.</span><span class="pub-cite">4 cited</span></p></div></details>
-
-        <details class="story-fold paper-entry" data-era="early"><summary><span class="pub-year">2018</span><p class="pub-title">Analysis of Realm of Valor and its business model on PC and mobile platform comparison</p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="pub-meta"><span class="pub-authors">Khalid M.N.A., Yusof U.K., Iida H.</span><span class="pub-cite">9 cited</span></p></div></details>
-
-        <details class="story-fold paper-entry" data-era="early"><summary><span class="pub-year">2016</span><p class="pub-title">Finding comfortable settings of snake game using game refinement measurement</p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="pub-meta"><span class="pub-authors">Panumate C., Iida H.</span><span class="pub-cite">19 cited</span></p></div></details>
-
-      </div>
-
-      <a class="pub-more" href="https://scholar.google.com/citations?user=J4xtAsQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
-        <span data-i18n="chapter.scholar">View all on Google Scholar</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </a>
+        <div class="row" hidden>
+          <div class="pills" role="group" aria-label="Filter publications" data-i18n-aria="papers.filter">
+            <button class="pill" type="button" data-era="all" aria-pressed="true" data-i18n="papers.all">All papers</button>
+            <button class="pill" type="button" data-era="recent" aria-pressed="false">2020–2023</button>
+            <button class="pill" type="button" data-era="early" aria-pressed="false">2016–2019</button>
+          </div>
+          <p class="count" role="status"></p>
         </div>
-        <!-- /body:publications -->
+        <!-- The circle's area grows with citations: --sz is √(cited / 78) × 132px. -->
+        <div class="papers">
+          <article class="card paper f" data-era="recent">
+            <p class="y">2023</p>
+            <h2>Objectivity and subjectivity in variation of multiple choice questions: Linking the theoretical concepts using motion in mind</h2>
+            <p class="au">Khalid M.N.A., Iida H.</p>
+            <p class="c"><span class="dotc" style="--sz: 45px"></span><span class="n">9 <span data-i18n="papers.cited">cited</span></span></p>
+          </article>
+          <article class="card paper hot" data-era="recent">
+            <p class="y">2021</p>
+            <h2>Capturing potential impact of challenge-based gamification on gamified quizzing in the classroom</h2>
+            <p class="au">Khalid M.N.A., Iida H., Inchamnan W.</p>
+            <p class="c"><span class="dotc" style="--sz: 132px"><span class="d">78</span></span> <span class="n"><span data-i18n="papers.cited">cited</span></span></p>
+          </article>
+          <article class="card paper" data-era="early">
+            <p class="y">2019</p>
+            <h2>User-centered entertainment factors for platform transformation and game development</h2>
+            <p class="au">Khalid M.N.A., Iida H.</p>
+            <p class="c"><span class="dotc" style="--sz: 30px"></span><span class="n">4 <span data-i18n="papers.cited">cited</span></span></p>
+          </article>
+          <article class="card paper" data-era="early">
+            <p class="y">2018</p>
+            <h2>Analysis of Realm of Valor and its business model on PC and mobile platform comparison</h2>
+            <p class="au">Khalid M.N.A., Yusof U.K., Iida H.</p>
+            <p class="c"><span class="dotc" style="--sz: 45px"></span><span class="n">9 <span data-i18n="papers.cited">cited</span></span></p>
+          </article>
+          <article class="card paper" data-era="early">
+            <p class="y">2016</p>
+            <h2>Finding comfortable settings of snake game using game refinement measurement</h2>
+            <p class="au">Panumate C., Iida H.</p>
+            <p class="c"><span class="dotc" style="--sz: 65px"></span><span class="n">19 <span data-i18n="papers.cited">cited</span></span></p>
+          </article>
+        </div>
+        <a class="lnk more" href="https://scholar.google.com/citations?user=J4xtAsQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><span data-i18n="chapter.scholar">View all on Google Scholar</span><svg class="i arr" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg></a>
         <a class="nextb go" href="#education"><span class="d" data-i18n="section.education">Education</span><svg class="i arr" width="56" height="56" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
@@ -214,113 +251,62 @@
         <button class="comp" type="button" aria-label="Tap Bell for a thought" data-i18n-aria="chapter.tap" disabled><span class="pose"><img src="bell.webp" alt="" width="605" height="942"><img src="bell-coffee.webp" alt="" width="562" height="786"></span></button>
       </header>
       <div class="w body">
-        <!-- body:education -->
-        <div class="legacy section editorial-chapter">
-<!-- ─── Degree progression ───────────────────────── -->
-      <div class="education-spread"><div class="edu-timeline">
-        <div class="edu-tl-col" data-for="beng" aria-controls="degree-details" role="button" tabindex="0" aria-label="Bachelor of Engineering — click to view details"><span class="degree-cup"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 32h34v20a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14ZM53 36h5a9 9 0 0 1 0 18h-5M13 70h48"/><path class="cup-steam" d="M29 23c-7-7 7-9 0-16m14 16c-7-7 7-9 0-16"/><path class="cup-pour" d="M24 47h24v5a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10Z" /></svg></span>
-          <p class="edu-tl-degree">B.Eng.</p>
-          <p class="edu-tl-brew" data-i18n="brew.espresso">Espresso</p>
-          <div class="edu-tl-dot-wrap"><div class="edu-tl-dot"></div></div>
-          <p class="edu-tl-school">SIIT · Thammasat University</p>
-          <p class="edu-tl-period">2013 – 2017</p>
-        </div>
-        <div class="edu-tl-col edu-tl-col--mid" data-for="ms" aria-controls="degree-details" role="button" tabindex="0" aria-label="Master of Science — click to view details"><span class="degree-cup"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 32h34v20a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14ZM53 36h5a9 9 0 0 1 0 18h-5M13 70h48"/><path class="cup-steam" d="M29 23c-7-7 7-9 0-16m14 16c-7-7 7-9 0-16"/><path class="cup-pour" d="M24 47h24v5a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10Z" /></svg></span>
-          <p class="edu-tl-degree">M.S.</p>
-          <p class="edu-tl-brew" data-i18n="brew.americano">Americano</p>
-          <div class="edu-tl-dot-wrap"><div class="edu-tl-dot"></div></div>
-          <p class="edu-tl-school">JAIST</p>
-          <p class="edu-tl-period">2018 – 2020</p>
-        </div>
-        <div class="edu-tl-col edu-tl-col--end" data-for="phd" aria-controls="degree-details" role="button" tabindex="0" aria-label="Doctor of Philosophy — click to view details"><span class="degree-cup"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 24h38l-5 46H26ZM18 24h44M43 44 48 7h12M25 41h29"/><path class="cup-pour" d="m28 46 3 19h18l2-19Z"/><path d="m31 34 5 3m8-4 5 3"/></svg></span>
-          <p class="edu-tl-degree">Ph.D.</p>
-          <p class="edu-tl-brew" data-i18n="brew.coldbrew">Cold Brew</p>
-          <div class="edu-tl-dot-wrap"><div class="edu-tl-dot edu-tl-dot--now"></div></div>
-          <p class="edu-tl-school">JAIST</p>
-          <p class="edu-tl-period">2020 – 2023</p>
-        </div>
-      </div>
-
-      <div class="edu-list" id="degree-details">
-
-        <div class="edu-item" data-degree="phd">
-          <div class="edu-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <div class="edu">
+          <div class="bar">
+            <button class="card hov cupb" type="button" data-degree="beng" aria-controls="degree-details" disabled>
+              <span class="cz" data-glass="pour"><svg class="tc" viewBox="0 0 400 400" aria-hidden="true"><use href="#t-cup"/><g class="brew"><use href="#t-brew"/></g><g class="art"><circle cx="200" cy="200" r="84" fill="var(--crema)"/><path d="M150 180c20-24 60-30 84-10M166 236c24 16 56 12 74-8" fill="none" stroke="var(--milk)" stroke-width="5" stroke-linecap="round" opacity=".55"/></g></svg></span>
+              <span class="info"><span class="d">B.Eng.</span> <span class="s br" data-i18n="brew.espresso">Espresso</span> <span class="s sc">SIIT · Thammasat University</span> <span class="s">2013 – 2017</span></span>
+            </button>
+            <button class="card hov cupb" type="button" data-degree="ms" aria-controls="degree-details" disabled>
+              <span class="cz" data-glass="pour"><svg class="tc" viewBox="0 0 400 400" aria-hidden="true"><use href="#t-cup"/><g class="brew"><use href="#t-brew"/></g><g class="art" fill="none" stroke="var(--crema)" stroke-width="5" stroke-linecap="round" opacity=".9"><circle cx="262" cy="156" r="9"/><circle cx="242" cy="136" r="5"/><circle cx="276" cy="178" r="4"/><path d="M128 214c4 36 30 62 66 66"/></g></svg></span>
+              <span class="info"><span class="d">M.S.</span> <span class="s br" data-i18n="brew.americano">Americano</span> <span class="s sc">JAIST</span> <span class="s">2018 – 2020</span></span>
+            </button>
+            <button class="card hov cupb" type="button" data-degree="phd" aria-controls="degree-details" disabled>
+              <span class="cz" data-glass="pour"><svg class="tc" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196" fill="var(--sauc)"/><circle class="sh" cx="200" cy="200" r="138" fill="var(--cup)"/><circle cx="200" cy="200" r="125" fill="var(--paper)"/><g class="brew"><circle cx="200" cy="200" r="125" fill="var(--cof)"/><circle cx="200" cy="200" r="120" fill="none" stroke="var(--crema)" stroke-width="9"/></g><g class="art"><g fill="var(--milk)" fill-opacity=".34" stroke="var(--milk)" stroke-width="4" stroke-opacity=".75"><rect x="136" y="132" width="66" height="66" rx="13" transform="rotate(-14 169 165)"/><rect x="206" y="150" width="62" height="62" rx="13" transform="rotate(20 237 181)"/><rect x="162" y="212" width="64" height="64" rx="13" transform="rotate(8 194 244)"/></g><path d="M224 224 306 88" stroke="var(--acc)" stroke-width="13" stroke-linecap="round"/></g></svg></span>
+              <span class="info"><span class="d">Ph.D.</span> <span class="s br" data-i18n="brew.coldbrew">Cold Brew</span> <span class="s sc">JAIST</span> <span class="s">2020 – 2023</span></span>
+            </button>
           </div>
-          <div class="edu-body">
-            <p class="edu-degree">Doctor of Philosophy</p>
-            <p class="edu-field">Information Science — Entertainment Computing &amp; Game-Based Learning</p>
-            <p class="edu-school">Japan Advanced Institute of Science and Technology (JAIST)</p>
-            <p class="edu-place">Nomi, Ishikawa, Japan · 2020 – 2023</p>
-            <p class="edu-award">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              IEICE Excellent Student Award, FY2022
-            </p>
-          </div>
-        </div>
-
-        <!-- ─── PhD Thesis Feature ──────────────────────────────── -->
-        <details class="story-fold" data-degree="phd"><summary><span data-i18n="chapter.thesis">Open my doctoral thesis</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><div class="thesis-info">
-            <p class="thesis-info-label">Abstract</p>
-            <p class="thesis-abstract">
-              Proposes <em>Motion in Mind</em> — a framework connecting challenge-based gamification
-              with multiple-choice question design. By applying game refinement theory to educational
-              assessment, the work reveals how difficulty calibration, time pressure, and framing
-              effects shape motivation and learning outcomes. Validated through studies with
-              Kahoot-based quizzing in real classroom environments.
-            </p>
-
-            <!-- Simplified research concept flow -->
-            <div class="thesis-flow" role="list" aria-label="Research concepts">
-              <div class="thesis-node" role="listitem">Curiosity &amp; Motivation</div>
-              <span class="thesis-arrow" aria-hidden="true"></span>
-              <div class="thesis-node" role="listitem">Challenge-Based Gamification</div>
-              <span class="thesis-arrow" aria-hidden="true"></span>
-              <div class="thesis-node" role="listitem">MCQ Assessment Design</div>
-              <span class="thesis-arrow" aria-hidden="true"></span>
-              <div class="thesis-node" role="listitem">Motion in Mind</div>
-              <span class="thesis-arrow" aria-hidden="true"></span>
-              <div class="thesis-node" role="listitem">Learning Outcomes</div>
+          <div class="det" id="degree-details" aria-live="polite">
+            <div class="deg" data-degree="phd">
+              <h2>Doctor of Philosophy</h2>
+              <p class="f1">Information Science — Entertainment Computing &amp; Game-Based Learning</p>
+              <p class="m">Japan Advanced Institute of Science and Technology (JAIST)</p>
+              <p class="m">Nomi, Ishikawa, Japan · 2020 – 2023</p>
+              <p class="gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.8 21 7 14.1 2 9.3l6.9-1Z"/></svg>IEICE Excellent Student Award, FY2022</p>
+              <details class="thesisf">
+                <summary class="foldb"><span data-i18n="chapter.thesis">Open my doctoral thesis</span><svg class="i plus" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <div class="th">
+                  <button class="bookbtn" type="button" data-glass="flip" aria-label="Flip the cover" data-i18n-aria="shelf.flip" aria-pressed="false" disabled><span class="book"><img src="ver1.png" alt="" width="1408" height="2000" loading="lazy"><img src="ver1b.png" alt="" width="1408" height="2000" loading="lazy"></span></button>
+                  <div>
+                    <p class="tt" lang="en">Analyzing Learning Process on Educational Assessment and Its Theoretical Concepts Using Motion in Mind</p>
+                    <p data-i18n="thesis.abstract">Proposes <em>Motion in Mind</em> — a framework connecting challenge-based gamification with multiple-choice question design. By applying game refinement theory to educational assessment, the work reveals how difficulty calibration, time pressure, and framing effects shape motivation and learning outcomes. Validated through studies with Kahoot-based quizzing in real classroom environments.</p>
+                    <ol class="flow" aria-label="Research map" data-i18n-aria="shelf.back">
+                      <li><span data-i18n="thesis.step.0">Curiosity &amp; Motivation</span></li>
+                      <li><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="thesis.step.1">Challenge-Based Gamification</span></li>
+                      <li><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="thesis.step.2">MCQ Assessment Design</span></li>
+                      <li><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="thesis.step.3">Motion in Mind</span></li>
+                      <li><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="thesis.step.4">Learning Outcomes</span></li>
+                    </ol>
+                    <a class="lnk" href="https://dspace.jaist.ac.jp/dspace/bitstream/10119/18418/2/paper.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="shelf.read">Read thesis</span><svg class="i arr" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg></a>
+                  </div>
+                </div>
+              </details>
             </div>
-
-            <a class="thesis-link" href="https://dspace.jaist.ac.jp/dspace/bitstream/10119/18418/2/paper.pdf" target="_blank" rel="noopener noreferrer">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              Read Full Dissertation ↗
-            </a>
-          </div></div></details>
-
-        <div class="edu-item" data-degree="ms">
-          <div class="edu-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          </div>
-          <div class="edu-body">
-            <p class="edu-degree">Master of Science</p>
-            <p class="edu-field">Information Science</p>
-            <p class="edu-school">Japan Advanced Institute of Science and Technology (JAIST)</p>
-            <p class="edu-place">Nomi, Ishikawa, Japan · 2018 – 2020</p>
+            <div class="deg" data-degree="ms">
+              <h2>Master of Science</h2>
+              <p class="f1">Information Science</p>
+              <p class="m">Japan Advanced Institute of Science and Technology (JAIST)</p>
+              <p class="m">Nomi, Ishikawa, Japan · 2018 – 2020</p>
+            </div>
+            <div class="deg" data-degree="beng">
+              <h2>Bachelor of Engineering</h2>
+              <p class="f1">Electronics and Communication Engineering</p>
+              <p class="m">Sirindhorn International Institute of Technology (SIIT), Thammasat University</p>
+              <p class="m">Pathum Thani, Thailand · 2013 – 2017</p>
+              <p class="gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.8 21 7 14.1 2 9.3l6.9-1Z"/></svg>First Class Honours</p>
+            </div>
           </div>
         </div>
-
-        <div class="edu-item" data-degree="beng">
-          <div class="edu-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          </div>
-          <div class="edu-body">
-            <p class="edu-degree">Bachelor of Engineering</p>
-            <p class="edu-field">Electronics and Communication Engineering</p>
-            <p class="edu-school">Sirindhorn International Institute of Technology (SIIT), Thammasat University</p>
-            <p class="edu-place">Pathum Thani, Thailand · 2013 – 2017</p>
-            <p class="edu-award">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              First Class Honours
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-        </div>
-        <!-- /body:education -->
         <a class="nextb go" href="#experience"><span class="d" data-i18n="section.experience">Experience</span><svg class="i arr" width="56" height="56" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
@@ -337,30 +323,43 @@
         <button class="comp" type="button" aria-label="Tap Bell for a thought" data-i18n-aria="chapter.tap" disabled><span class="pose"><img src="bell.webp" alt="" width="605" height="942"><img src="bell-coffee.webp" alt="" width="562" height="786"></span></button>
       </header>
       <div class="w body">
-        <!-- body:experience -->
-        <div class="legacy section editorial-chapter">
-<div class="career-stories chapter-body"><details class="story-fold role-entry" name="career-chapters" open><summary><span class="career-year" aria-hidden="true">2025</span><span class="role-heading"><div class="exp-head">
-              <p class="exp-title">Research Fellow</p>
-              <p class="exp-period exp-period--now">May 2025 – Present</p>
-            </div><p class="exp-org">Centre for Holistic Inquiry into Lifelong Learning (CHILL)</p></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="exp-company">National University of Singapore · Full-time · Singapore</p><p class="exp-desc" data-i18n="chapter.experience.detail.0">Developing AI and LLM-based adaptive learning solutions for Continuing Education &amp; Training (CET) courses, integrating advanced research practices into educational technology.</p></div></details>
-<details class="story-fold role-entry" name="career-chapters" ><summary><span class="career-year" aria-hidden="true">2023</span><span class="role-heading"><div class="exp-head">
-              <p class="exp-title">Research Fellow</p>
-              <p class="exp-period">Aug 2023 – Apr 2025</p>
-            </div><p class="exp-org">Centre for Project and Facilities Management (CPFM)</p></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="exp-company">National University of Singapore · Full-time · Singapore</p><p class="exp-desc" data-i18n="chapter.experience.detail.1">Led "Improving Adaptive Learning for Professional Upskilling" (funded by SkillsFuture Singapore / WDARF). Built Knowledge Unit Recommender, Adaptive Quiz, and LLM-based Personalised Feedback systems deployed on LMS.</p></div></details>
-<details class="story-fold role-entry" name="career-chapters" ><summary><span class="career-year" aria-hidden="true">2021</span><span class="role-heading"><div class="exp-head">
-              <p class="exp-title">Education Success &amp; Student Ambassador</p>
-              <p class="exp-period">Aug 2021 – Mar 2023</p>
-            </div><p class="exp-org">MathWorks</p></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="exp-company">Contract · Remote (Tokyo, Japan)</p><p class="exp-desc" data-i18n="chapter.experience.detail.2">Educational training for deep learning and reinforcement learning using MATLAB and Simulink. Organised seminars and webinars at JAIST to share MATLAB knowledge across academic communities.</p></div></details>
-<details class="story-fold role-entry" name="career-chapters" ><summary><span class="career-year" aria-hidden="true">2022</span><span class="role-heading"><div class="exp-head">
-              <p class="exp-title">Visiting Researcher</p>
-              <p class="exp-period">Apr 2022 – Sep 2022</p>
-            </div><p class="exp-org">Dhurakij Pundit University</p></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="exp-company">Internship · Bangkok, Thailand</p><p class="exp-desc" data-i18n="chapter.experience.detail.3">Research on Gamification Design for Creative Processes; contributed to ongoing projects including COVID-19 game design studies.</p></div></details>
-<details class="story-fold role-entry" name="career-chapters" ><summary><span class="career-year" aria-hidden="true">2018</span><span class="role-heading"><div class="exp-head">
-              <p class="exp-title">Laboratory &amp; Teaching Assistant</p>
-              <p class="exp-period">May 2018 – Mar 2020</p>
-            </div><p class="exp-org">Japan Advanced Institute of Science and Technology (JAIST)</p></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="exp-company">Contract · Nomi, Ishikawa, Japan</p><p class="exp-desc" data-i18n="chapter.experience.detail.4">Supported research and laboratory activities; Teaching Assistant for the Game Informatics course — student support, exam scoring, and LMS management.</p></div></details></div>
+        <div class="roles">
+          <details class="card hov role" name="roles" open>
+            <summary><span class="d" aria-hidden="true">2025</span><span><strong>Research Fellow</strong><span class="o">Centre for Holistic Inquiry into Lifelong Learning (CHILL)</span></span><span class="p">May 2025 – Present</span><svg class="i plus" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="x">
+              <p>National University of Singapore · Full-time · Singapore</p>
+              <p data-i18n="chapter.experience.detail.0">Developing AI and LLM-based adaptive learning solutions for Continuing Education &amp; Training (CET) courses, integrating advanced research practices into educational technology.</p>
+            </div>
+          </details>
+          <details class="card hov role" name="roles">
+            <summary><span class="d" aria-hidden="true">2023</span><span><strong>Research Fellow</strong><span class="o">Centre for Project and Facilities Management (CPFM)</span></span><span class="p">Aug 2023 – Apr 2025</span><svg class="i plus" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="x">
+              <p>National University of Singapore · Full-time · Singapore</p>
+              <p data-i18n="chapter.experience.detail.1">Led "Improving Adaptive Learning for Professional Upskilling" (funded by SkillsFuture Singapore / WDARF). Built Knowledge Unit Recommender, Adaptive Quiz, and LLM-based Personalised Feedback systems deployed on LMS.</p>
+            </div>
+          </details>
+          <details class="card hov role" name="roles">
+            <summary><span class="d" aria-hidden="true">2021</span><span><strong>Education Success &amp; Student Ambassador</strong><span class="o">MathWorks</span></span><span class="p">Aug 2021 – Mar 2023</span><svg class="i plus" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="x">
+              <p>Contract · Remote (Tokyo, Japan)</p>
+              <p data-i18n="chapter.experience.detail.2">Educational training for deep learning and reinforcement learning using MATLAB and Simulink. Organised seminars and webinars at JAIST to share MATLAB knowledge across academic communities.</p>
+            </div>
+          </details>
+          <details class="card hov role" name="roles">
+            <summary><span class="d" aria-hidden="true">2022</span><span><strong>Visiting Researcher</strong><span class="o">Dhurakij Pundit University</span></span><span class="p">Apr 2022 – Sep 2022</span><svg class="i plus" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="x">
+              <p>Internship · Bangkok, Thailand</p>
+              <p data-i18n="chapter.experience.detail.3">Research on Gamification Design for Creative Processes; contributed to ongoing projects including COVID-19 game design studies.</p>
+            </div>
+          </details>
+          <details class="card hov role" name="roles">
+            <summary><span class="d" aria-hidden="true">2018</span><span><strong>Laboratory &amp; Teaching Assistant</strong><span class="o">Japan Advanced Institute of Science and Technology (JAIST)</span></span><span class="p">May 2018 – Mar 2020</span><svg class="i plus" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="x">
+              <p>Contract · Nomi, Ishikawa, Japan</p>
+              <p data-i18n="chapter.experience.detail.4">Supported research and laboratory activities; Teaching Assistant for the Game Informatics course — student support, exam scoring, and LMS management.</p>
+            </div>
+          </details>
         </div>
-        <!-- /body:experience -->
         <a class="nextb go" href="#about"><span class="d" data-i18n="section.about">About</span><svg class="i arr" width="56" height="56" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
@@ -377,35 +376,33 @@
         <button class="comp" type="button" aria-label="Tap Bell for a thought" data-i18n-aria="chapter.tap" disabled><span class="pose"><img src="bell.webp" alt="" width="605" height="942"><img src="bell-coffee.webp" alt="" width="562" height="786"></span></button>
       </header>
       <div class="w body">
-        <!-- body:about -->
-        <div class="legacy section editorial-chapter">
-<div class="about-story chapter-body"><div class="about-real"><span class="portrait-caption" data-i18n="about.portrait">The real Bell.</span><div class="photo-wrap">
-            <img src="photo.jpg" alt="Punyawee Anunpattana">
-          </div><p data-i18n="cafe.name">Dr. Punyawee Anunpattana</p><a class="story-link" href="#connect" data-story-link><span data-i18n="chapter.about.contact">Let’s connect</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="about-stories"><p class="chapter-lede"><span data-i18n="chapter.about.summary">Learning science at work. Games, little adventures, and café discoveries after hours.</span></p><details class="story-fold about-chapter about-chapter--work" name="about-chapters"><summary><span class="about-symbol" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 10h22M34 10v25L19 59a7 7 0 0 0 6 11h30a7 7 0 0 0 6-11L46 35V10M29 47h22"/><circle cx="37" cy="56" r="2"/><circle cx="47" cy="62" r="2"/></svg></span><span data-i18n="chapter.about.work">In the lab</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="lede" data-i18n="about.lede">
-        Brewing education just like my daily cold brew: clean, bold, steeped
-        to perfection, and zero bitter aftertaste.
-      </p><div class="about-body">
-        <p data-i18n="about.p1">
-          My 9-to-5 basically makes me the head barista at the Learning Science
-          &#215; AI bar. I roast adaptive learning systems with gamified loops until
-          the balance hits just right&#8212;locking learners into the zone before their
-          dopamine and caffeine levels crash.
-        </p>
-        <p data-i18n="about.p2">
-          My research papers have racked up a casual <strong>141 citations
-          (h-index 6)</strong>, obsessing over everything from challenge mechanics to Game Refinement
-          Theory (yes, measuring flow state with the precision of a 0.1g digital
-          coffee scale).
-        </p>
-      </div></div></details><details class="story-fold about-chapter about-chapter--life" name="about-chapters"><summary><span class="about-symbol" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 32h34v20a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14ZM53 36h5a9 9 0 0 1 0 18h-5M13 70h48"/><path class="cup-steam" d="M29 23c-7-7 7-9 0-16m14 16c-7-7 7-9 0-16"/><path class="cup-pour" d="M24 47h24v5a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10Z" /></svg></span><span data-i18n="chapter.about.life">After hours</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="about-aside" data-i18n="about.p3">
-        Off the clock? Full-on side quests: gaming, binge-watching shows,
-        booking impromptu trips on zero free time, and cafe-hopping for
-        specialty drinks with questionable main-character energy&#8212;muscular dark
-        roasts, nerdy oat lattes, chunky cappuccinos, soft-boy matchas, and
-        broody dark cocoas. Honestly, what is my life?!
-      </p></div></details><a class="story-link" href="#personality" data-story-link><span data-i18n="chapter.about.blend">Explore my personal blend</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div>
+        <div class="ab">
+          <div class="ph">
+            <img src="photo.jpg" alt="Punyawee Anunpattana" width="400" height="400">
+            <div class="gl"><div>
+              <div class="inf"><div><p class="d" data-i18n="about.portrait">The real Bell.</p><p><span data-i18n="cafe.role">Research Fellow</span>, <span data-i18n="cafe.affiliation">CHILL · AHLab · NUS, Singapore</span></p></div></div>
+              <a class="cta go" href="#connect"><span data-i18n="chapter.about.contact">Let’s connect</span><svg class="i arr" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div></div>
+          </div>
+          <div>
+            <h2 class="sum" data-i18n="chapter.about.summary">Learning science at work. Games, little adventures, and café discoveries after hours.</h2>
+            <details class="card hov af" name="about" open>
+              <summary class="d"><svg class="cup" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><path class="liq" d="M28 47h24l6 14a6 6 0 0 1-5 6H27a6 6 0 0 1-5-6Z"/><path d="M29 10h22M34 10v25L19 59a7 7 0 0 0 6 11h30a7 7 0 0 0 6-11L46 35V10"/></svg><span data-i18n="chapter.about.work">In the lab</span><svg class="i plus" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="x">
+                <p class="l" data-i18n="about.lede">Brewing education just like my daily cold brew: clean, bold, steeped to perfection, and zero bitter aftertaste.</p>
+                <p data-i18n="about.p1">My 9-to-5 basically makes me the head barista at the Learning Science × AI bar. I roast adaptive learning systems with gamified loops until the balance hits just right—locking learners into the zone before their dopamine and caffeine levels crash.</p>
+                <p data-i18n="about.p2">My research papers have racked up a casual <strong>141 citations (h-index 6)</strong>, obsessing over everything from challenge mechanics to Game Refinement Theory (yes, measuring flow state with the precision of a 0.1g digital coffee scale).</p>
+              </div>
+            </details>
+            <details class="card hov af" name="about">
+              <summary class="d"><svg class="cup" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><path class="liq" d="M24 42h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10Z"/><path d="M19 32h34v20a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14ZM53 36h5a9 9 0 0 1 0 18h-5M13 72h48M29 23c-7-7 7-9 0-16m14 16c-7-7 7-9 0-16"/></svg><span data-i18n="chapter.about.life">After hours</span><svg class="i plus" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="x">
+                <p data-i18n="about.p3">Off the clock? Full-on side quests: gaming, binge-watching shows, booking impromptu trips on zero free time, and cafe-hopping for specialty drinks with questionable main-character energy—muscular dark roasts, nerdy oat lattes, chunky cappuccinos, soft-boy matchas, and broody dark cocoas. Honestly, what is my life?!</p>
+              </div>
+            </details>
+            <a class="lnk go" href="#personality"><span data-i18n="chapter.about.blend">Explore my personal blend</span><svg class="i arr" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
-        <!-- /body:about -->
         <a class="nextb go" href="#personality"><span class="d" data-i18n="section.personality">Personality</span><svg class="i arr" width="56" height="56" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
@@ -422,25 +419,17 @@
         <button class="comp" type="button" aria-label="Tap Bell for a thought" data-i18n-aria="chapter.tap" disabled><span class="pose"><img src="bell.webp" alt="" width="605" height="942"><img src="bell-coffee.webp" alt="" width="562" height="786"></span></button>
       </header>
       <div class="w body">
-        <!-- body:personality -->
-        <div class="legacy section editorial-chapter">
-<p class="blend-invitation" data-i18n="blend.hint">Two notes in the same blend. Tap to explore.</p><div class="persona-grid">
-
-        <details class="story-fold personality-entry"><summary><span class="persona-art"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 24h38l-5 46H26ZM18 24h44M43 44 48 7h12M25 41h29"/><path class="cup-pour" d="m28 46 3 19h18l2-19Z"/><path d="m31 34 5 3m8-4 5 3"/></svg></span><span><div class="persona-card-tag">Enneagram</div><div class="persona-card-type">Type 3</div><div class="persona-card-label" data-i18n="blend.achiever">The Achiever</div></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="persona-card-desc" data-i18n="chapter.personality.detail.0">
-            Driven, ambitious, and deeply adaptable. Goal-oriented and invested in
-            excellence and meaningful impact — motivated by achievement and the
-            desire to inspire others through demonstrated success.
-          </p></div></details>
-
-        <details class="story-fold personality-entry"><summary><span class="persona-art"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="29" cy="43" rx="13" ry="22" transform="rotate(-25 29 43)"/><path d="M21 24c-6 17 23 20 14 38"/><ellipse cx="55" cy="33" rx="11" ry="20" transform="rotate(28 55 33)"/><path class="cup-steam" d="M63 16c-17 10 3 20-17 34"/></svg></span><span><div class="persona-card-tag">MBTI</div><div class="persona-card-type">ENFJ&thinsp;/&thinsp;INFJ</div><div class="persona-card-label" data-i18n="blend.empathy">The Protagonist &amp; The Advocate</div></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><p class="persona-card-desc" data-i18n="chapter.personality.detail.1">
-            Charismatic and empathetic leader with a rich inner world — equally
-            driven by inspiring others and understanding the world on a deeper,
-            principled level. A natural bridge between vision and people.
-          </p></div></details>
-
-      </div>
+        <div class="bags">
+          <button class="bag" type="button" aria-pressed="false" disabled><span>
+            <span class="sd"><span class="o" data-glass="flip"><svg class="cup" width="84" height="84" viewBox="0 0 80 80" aria-hidden="true"><path d="M21 24h38l-5 46H26ZM18 24h44M43 24 48 7h12"/></svg></span><span class="t">Enneagram</span> <span class="d">Type 3</span> <span class="t" data-i18n="blend.achiever">The Achiever</span></span>
+            <span class="sd bk"><span data-i18n="chapter.personality.detail.0">Driven, ambitious, and deeply adaptable. Goal-oriented and invested in excellence and meaningful impact — motivated by achievement and the desire to inspire others through demonstrated success.</span></span>
+          </span></button>
+          <button class="bag" type="button" aria-pressed="false" disabled><span>
+            <span class="sd"><span class="o" data-glass="flip"><svg class="cup" width="84" height="84" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="29" cy="43" rx="13" ry="22" transform="rotate(-25 29 43)"/><path d="M21 24c-6 17 23 20 14 38"/><ellipse cx="55" cy="33" rx="11" ry="20" transform="rotate(28 55 33)"/><path d="M63 16c-17 10 3 20-17 34"/></svg></span><span class="t">MBTI</span> <span class="d">ENFJ / INFJ</span> <span class="t" data-i18n="blend.empathy">The Protagonist &amp; The Advocate</span></span>
+            <span class="sd bk"><span data-i18n="chapter.personality.detail.1">Charismatic and empathetic leader with a rich inner world — equally driven by inspiring others and understanding the world on a deeper, principled level. A natural bridge between vision and people.</span></span>
+          </span></button>
         </div>
-        <!-- /body:personality -->
+        <p class="hintb" data-i18n="blend.hint">Two notes in the same blend. Tap to explore.</p>
         <a class="nextb go" href="#connect"><span class="d" data-i18n="section.connect">Connect</span><svg class="i arr" width="56" height="56" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
@@ -457,60 +446,18 @@
         <button class="comp" type="button" aria-label="Tap Bell for a thought" data-i18n-aria="chapter.tap" disabled><span class="pose"><img src="bell.webp" alt="" width="605" height="942"><img src="bell-coffee.webp" alt="" width="562" height="786"></span></button>
       </header>
       <div class="w body">
-        <!-- body:connect -->
-        <div class="legacy section editorial-chapter">
-<div class="connect-story chapter-body"><nav class="links-nav connect-primary" aria-label="Contact"><a class="link-row" href="mailto:punyawee@ahlab.org" aria-label="Email: punyawee@ahlab.org">
-          <div class="link-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          </div>
-          <span class="link-name" data-i18n="link.email">Email</span>
-          <span class="link-desc">punyawee@ahlab.org</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a><a class="link-row" href="https://linkedin.com/in/bell-punyawee" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-          <div class="link-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-          </div>
-          <span class="link-name" data-i18n="link.linkedin">LinkedIn</span>
-          <span class="link-desc">linkedin.com/in/bell-punyawee</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a><a class="link-row" href="mailto:punyawee@ahlab.org?subject=CV%20request" aria-label="Request CV by email" data-i18n-aria="cafe.cv">
-          <div class="link-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
-          </div>
-          <span class="link-name" data-i18n="link.cv">Curriculum Vitae</span>
-          <span class="link-desc" data-i18n="link.cv.desc">Request the full CV by email</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a></nav><div class="copy-email-row"><button type="button" class="copy-email story-link" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg><span data-i18n="chapter.copy">Copy email address</span></button><span class="copy-status" role="status"></span></div><details class="story-fold" ><summary><span data-i18n="chapter.profiles">More places to find me</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fold-content"><nav class="links-nav" aria-label="More profiles"><a class="link-row" href="https://github.com/bellpunyawee" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-          <div class="link-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          </div>
-          <span class="link-name" data-i18n="link.github">GitHub</span>
-          <span class="link-desc">github.com/bellpunyawee</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a><a class="link-row" href="https://scholar.google.com/citations?user=J4xtAsQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar profile">
-          <div class="link-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          </div>
-          <span class="link-name" data-i18n="link.scholar">Google Scholar</span>
-          <span class="link-desc">141 citations · h-index 6</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a><a class="link-row" href="https://www.researchgate.net/profile/Punyawee-Anunpattana-2" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate profile">
-          <div class="link-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9C11.18 3.68 5.85 1.66 3.82 3.68c-2.04 2.04-.02 7.37 4.5 11.91s9.72 6.52 11.88 4.63z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.91-2.03-2.02-7.36-.02-11.88 4.5-4.54 4.54-6.54 9.87-4.52 11.91 2.04 2.04 7.37.02 11.9-4.5z"/></svg>
-          </div>
-          <span class="link-name" data-i18n="link.researchgate">ResearchGate</span>
-          <span class="link-desc">researchgate.net</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a><a class="link-row" href="https://ahlab.org/people/punyawee-anunpattana/" target="_blank" rel="noopener noreferrer" aria-label="AHLab profile page">
-          <div class="link-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
-          <span class="link-name" data-i18n="link.ahlab">AHLab Profile</span>
-          <span class="link-desc">ahlab.org</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a></nav></div></details></div>
+        <div class="mail">
+          <a class="d" href="mailto:punyawee@ahlab.org">punyawee@ahlab.org</a>
+          <button class="cta copy" type="button" aria-live="polite" hidden data-i18n="chapter.copy">Copy email address</button>
         </div>
-        <!-- /body:connect -->
+        <nav class="adr" aria-label="More places to find me" data-i18n-aria="chapter.profiles">
+          <a href="https://linkedin.com/in/bell-punyawee" target="_blank" rel="noopener noreferrer"><strong data-i18n="link.linkedin">LinkedIn</strong> <span class="s">linkedin.com/in/bell-punyawee</span><svg class="i arr" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a href="mailto:punyawee@ahlab.org?subject=CV%20request"><strong data-i18n="link.cv">Curriculum Vitae</strong> <span class="s" data-i18n="link.cv.desc">Request the full CV by email</span><svg class="i arr" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a href="https://scholar.google.com/citations?user=J4xtAsQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><strong data-i18n="link.scholar">Google Scholar</strong> <span class="s" data-i18n="link.scholar.desc">141 citations · h-index 6</span><svg class="i arr" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a href="https://github.com/bellpunyawee" target="_blank" rel="noopener noreferrer"><strong data-i18n="link.github">GitHub</strong> <span class="s">github.com/bellpunyawee</span><svg class="i arr" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a href="https://www.researchgate.net/profile/Punyawee-Anunpattana-2" target="_blank" rel="noopener noreferrer"><strong data-i18n="link.researchgate">ResearchGate</strong> <span class="s">researchgate.net</span><svg class="i arr" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a href="https://ahlab.org/people/punyawee-anunpattana/" target="_blank" rel="noopener noreferrer"><strong data-i18n="link.ahlab">AHLab Profile</strong> <span class="s">ahlab.org</span><svg class="i arr" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </nav>
       </div>
     </section>
 
@@ -521,6 +468,6 @@
     <span><span data-i18n="footer.brewed">Brewed in Singapore</span> · Punyawee Anunpattana <span class="when" hidden>· <span id="year"></span></span></span>
   </div></footer>
 
-  <script src="script.js?v=ab1-1"></script>
+  <script src="script.js?v=ab1-2"></script>
 </body>
 </html>

@@ -36,25 +36,29 @@ $('.when').hidden = false;
 
 // ─── Language ───────────────────────────────────────────────────
 // Translations are applied as text nodes, never innerHTML, so a string can
-// never inject markup. `**…**` is promoted to <strong> by building a real
-// element — that keeps one dictionary key per sentence, which matters because
-// EN and TH put the emphasised phrase in different places.
+// never inject markup. `**…**` becomes <strong> and `*…*` becomes <em> by
+// building real elements — that keeps one dictionary key per sentence, which
+// matters because EN and TH put the emphasised phrase in different places.
 function setText(el, str) {
-  el.textContent = '';
-  str.split(/\*\*(.+?)\*\*/g).forEach((part, i) => {
-    if (!part) return;
-    if (i % 2) {
-      const strong = document.createElement('strong');
-      strong.textContent = part;
-      el.appendChild(strong);
-    } else {
-      el.appendChild(document.createTextNode(part));
-    }
-  });
+  el.replaceChildren(...str.split(/(\*\*.+?\*\*|\*.+?\*)/).filter(Boolean).map(part => {
+    const [, stars, words] = part.match(/^(\*\*?)(.+?)\*+$/) ?? [];
+    if (!stars) return part;
+    const strong = document.createElement(stars === '**' ? 'strong' : 'em');
+    strong.textContent = words;
+    return strong;
+  }));
 }
 
 const TRANSLATIONS = {
   en: {
+    'papers.cited': 'cited',
+    'link.scholar.desc': '141 citations · h-index 6',
+    'thesis.abstract': 'Proposes *Motion in Mind* — a framework connecting challenge-based gamification with multiple-choice question design. By applying game refinement theory to educational assessment, the work reveals how difficulty calibration, time pressure, and framing effects shape motivation and learning outcomes. Validated through studies with Kahoot-based quizzing in real classroom environments.',
+    'thesis.step.0': 'Curiosity & Motivation',
+    'thesis.step.1': 'Challenge-Based Gamification',
+    'thesis.step.2': 'MCQ Assessment Design',
+    'thesis.step.3': 'Motion in Mind',
+    'thesis.step.4': 'Learning Outcomes',
     'tab.home': 'Home',
     'cite.summary': 'citations, h-index 6',
     'glass.feed': 'Feed',
@@ -71,17 +75,11 @@ const TRANSLATIONS = {
     "motion.pause": "Pause animations",
     "motion.play": "Play animations",
     "motion.reduced": "Play animations — currently reduced by your device setting",
-    "motion.on": "Motion on",
-    "motion.off": "Motion off",
-    "shelf.kicker": "From my bookshelf",
     "shelf.title": "Motion in Mind",
     "shelf.brief": "How challenge and question design shape learning. My doctoral research at JAIST.",
     "shelf.flip": "Flip the cover",
-    "shelf.hint": "Try clicking the book",
-    "shelf.front": "Front cover",
     "shelf.back": "Research map",
     "shelf.read": "Read thesis",
-    "shelf.enlarge": "View cover full size ↗",
     "cloud.label": "Research areas — choose a field to explore",
     "cloud.hint": "Choose a field. Follow the connected ideas.",
     "cloud.reset": "Show all connections",
@@ -118,12 +116,7 @@ const TRANSLATIONS = {
     "feed.note.10": "Ten cups. This tiny café has a regular!",
     "feed.note.25": "Twenty-five! I think we need a bigger coffee table.",
     "poster.research": "A curious mind.",
-    "poster.research.desc": "AI, learning & play",
-    "poster.papers": "Ideas, in print.",
     "poster.about": "The real Bell.",
-    "poster.degree": "Ph.D.",
-    "chapter.choose": "Choose a chapter",
-    "chapter.tap.short": "Tap Bell",
     "chapter.research.ai": "Learning that adapts to each learner, with quizzes and personalised feedback.",
     "chapter.research.notes": "Research notes",
     "chapter.research.game": "Using challenge and play to make classroom quizzes more engaging.",
@@ -175,7 +168,6 @@ const TRANSLATIONS = {
     "chapter.copied": "Copied. Let’s talk!",
     "chapter.copy.fail": "Please copy: punyawee@ahlab.org",
     "cafe.brand": "Bell's little corner",
-    "cafe.hello": "Say hello",
     "cafe.greeting": "Hi, I'm Bell.",
     "cafe.headline": "Always brewing something.",
     "cafe.name": "Dr. Punyawee Anunpattana",
@@ -183,24 +175,14 @@ const TRANSLATIONS = {
     "cafe.affiliation": "CHILL · AHLab · NUS, Singapore",
     "cafe.lede": "A curious mind exploring how we learn, through AI, play, and a good cup of coffee.",
     "cafe.explore": "Explore my research",
-    "cafe.tap": "Coffee break? Tap Bell.",
-    "cafe.note.0": "Pull up a chair. Curious minds welcome.",
-    "cafe.note.1": "Cold brew in hand. New ideas on my mind.",
-    "cafe.note.2": "My favourite blend? Learning science + AI.",
-    "cafe.note.3": "Off duty: games, little adventures, and café hopping.",
     "cafe.work": "Fresh from the lab",
-    "cafe.work.desc": "Selected publications",
     "cafe.journey": "From bean to brew",
-    "cafe.journey.desc": "Education & experience",
     "cafe.beyond": "Beyond the lab",
-    "cafe.beyond.desc": "The person behind the papers",
-    "cafe.back": "Back to the coffee table",
     "cafe.menu": "Explore Bell's story",
     "cafe.topics": "Portfolio topics",
     "cafe.skip": "Skip to main content",
     "cafe.theme": "Toggle dark mode",
     "cafe.language": "Switch to Thai",
-    "cafe.cv": "Request CV by email",
     'tab.about':        'About',
     'tab.education':    'Education',
     'tab.experience':   'Experience',
@@ -208,8 +190,6 @@ const TRANSLATIONS = {
     'tab.publications': 'Publications',
     'tab.personality':  'Personality',
     'tab.connect':      'Connect',
-    'hero.eyebrow':     'Research Fellow · CHILL · AHLab, NUS',
-    'hero.tagline':     'Slow-steeped research on how people learn — gamification, AI, and the science of engagement.',
     'about.lede':       'Brewing education just like my daily cold brew: clean, bold, steeped to perfection, and zero bitter aftertaste.',
     'about.p1':         'My 9-to-5 basically makes me the head barista at the Learning Science × AI bar. I roast adaptive learning systems with gamified loops until the balance hits just right—locking learners into the zone before their dopamine and caffeine levels crash.',
     'about.p2':         'My research papers have racked up a casual **141 citations (h-index 6)**, obsessing over everything from challenge mechanics to Game Refinement Theory (yes, measuring flow state with the precision of a 0.1g digital coffee scale).',
@@ -231,7 +211,6 @@ const TRANSLATIONS = {
     'research.gamification':  'Gamification in Education',
     'research.entertainment': 'Entertainment Computing & Game Informatics',
     'research.edtech':        'AI-powered Educational Technology',
-    'link.email':       'Email',
     'link.cv':          'Curriculum Vitae',
     'link.linkedin':    'LinkedIn',
     'link.github':      'GitHub',
@@ -240,6 +219,14 @@ const TRANSLATIONS = {
     'link.ahlab':       'AHLab Profile',
   },
   th: {
+    'papers.cited': 'ครั้งที่ถูกอ้างอิง',
+    'link.scholar.desc': '141 ครั้งที่ถูกอ้างอิง · h-index 6',
+    'thesis.abstract': 'เสนอ *Motion in Mind* กรอบแนวคิดที่เชื่อมเกมมิฟิเคชันแบบใช้ความท้าทายเข้ากับการออกแบบข้อสอบปรนัย เมื่อนำทฤษฎี Game Refinement มาใช้กับการประเมินผลทางการศึกษา งานนี้แสดงให้เห็นว่าการปรับระดับความยาก แรงกดดันด้านเวลา และการวางกรอบคำถาม ส่งผลต่อแรงจูงใจและผลลัพธ์การเรียนรู้อย่างไร โดยทดสอบกับการทำแบบทดสอบผ่าน Kahoot ในห้องเรียนจริง',
+    'thesis.step.0': 'ความอยากรู้และแรงจูงใจ',
+    'thesis.step.1': 'เกมมิฟิเคชันแบบใช้ความท้าทาย',
+    'thesis.step.2': 'การออกแบบข้อสอบปรนัย',
+    'thesis.step.3': 'Motion in Mind',
+    'thesis.step.4': 'ผลลัพธ์การเรียนรู้',
     'tab.home': 'หน้าแรก',
     'cite.summary': 'ครั้งที่ถูกอ้างอิง, h-index 6',
     'glass.feed': 'เติม',
@@ -249,24 +236,18 @@ const TRANSLATIONS = {
     'papers.filter': 'กรองผลงานตามปี',
     'papers.all': 'ผลงานทั้งหมด',
     'papers.count': 'มี {count} เรื่องให้ลองอ่าน',
-    'about.portrait': 'เบลตัวจริง',
+    'about.portrait': 'เบลล์ตัวจริง',
     'blend.hint': 'สองรสชาติในเบลนด์เดียวกัน ลองแตะเพื่อรู้จักกันมากขึ้น',
     'blend.achiever': 'ผู้มุ่งมั่นสู่ความสำเร็จ',
     'blend.empathy': 'ผู้สร้างแรงบันดาลใจ และผู้เข้าใจผู้อื่น',
     "motion.pause": "หยุดแอนิเมชัน",
     "motion.play": "เล่นแอนิเมชัน",
     "motion.reduced": "เปิดแอนิเมชัน — ขณะนี้ลดการเคลื่อนไหวตามการตั้งค่าอุปกรณ์",
-    "motion.on": "เปิด motion",
-    "motion.off": "ปิด motion",
-    "shelf.kicker": "จากชั้นหนังสือของผม",
     "shelf.title": "Motion in Mind",
     "shelf.brief": "ความท้าทายและการออกแบบคำถาม ช่วยให้เราเรียนรู้อย่างไร — งานปริญญาเอก JAIST",
     "shelf.flip": "พลิกปกหนังสือ",
-    "shelf.hint": "ลองคลิกที่หนังสือดู",
-    "shelf.front": "ปกหน้า",
     "shelf.back": "แผนภาพงานวิจัย",
     "shelf.read": "อ่านวิทยานิพนธ์",
-    "shelf.enlarge": "ดูภาพปกขนาดเต็ม ↗",
     "cloud.label": "หัวข้องานวิจัย เลือกเพื่อสำรวจแนวคิดที่เชื่อมโยงกัน",
     "cloud.hint": "เลือกหัวข้อ แล้วตามไปดูแนวคิดที่เชื่อมโยงกัน",
     "cloud.reset": "ดูทุกความเชื่อมโยง",
@@ -303,12 +284,7 @@ const TRANSLATIONS = {
     "feed.note.10": "สิบแก้วแล้ว คาเฟ่เล็ก ๆ นี้มีขาประจำแล้วครับ!",
     "feed.note.25": "ยี่สิบห้าแก้ว! สงสัยต้องหาโต๊ะกาแฟใหญ่กว่านี้",
     "poster.research": "เริ่มที่ความสงสัย",
-    "poster.research.desc": "AI การเรียนรู้ และการเล่น",
-    "poster.papers": "ไอเดียบนหน้ากระดาษ",
-    "poster.about": "ตัวจริงของเบล",
-    "poster.degree": "Ph.D.",
-    "chapter.choose": "เลือกเรื่องที่อยากอ่าน",
-    "chapter.tap.short": "แตะเบล",
+    "poster.about": "ตัวจริงของเบลล์",
     "chapter.research.ai": "การเรียนรู้ที่ปรับให้เหมาะกับแต่ละคน ผ่านแบบทดสอบและคำแนะนำเฉพาะบุคคล",
     "chapter.research.notes": "อ่านเบื้องหลังงานวิจัย",
     "chapter.research.game": "ใช้ความท้าทายและการเล่น ให้แบบทดสอบในห้องเรียนน่าสนุกและมีส่วนร่วมมากขึ้น",
@@ -325,7 +301,7 @@ const TRANSLATIONS = {
     "chapter.experience.detail.4": "สนับสนุนงานวิจัยและกิจกรรมในห้องปฏิบัติการ เป็นผู้ช่วยสอนวิชา Game Informatics ดูแลผู้เรียน ตรวจข้อสอบ และจัดการระบบ LMS",
     "chapter.personality.detail.0": "มุ่งมั่น ทะเยอทะยาน และปรับตัวได้ดี ให้ความสำคัญกับเป้าหมาย คุณภาพ และผลลัพธ์ที่มีความหมาย พร้อมส่งแรงบันดาลใจผ่านสิ่งที่ลงมือทำสำเร็จ",
     "chapter.personality.detail.1": "ชอบเชื่อมโยงผู้คนด้วยความเข้าอกเข้าใจ และมีโลกภายในที่ลึกซึ้ง สนใจทั้งการสร้างแรงบันดาลใจและการเข้าใจโลกอย่างมีหลักการ เชื่อมภาพอนาคตเข้ากับผู้คน",
-    "chapter.tap": "แตะเบลเพื่ออ่านเกร็ดสั้น ๆ",
+    "chapter.tap": "แตะเบลล์เพื่ออ่านเกร็ดสั้น ๆ",
     "chapter.about.note": "เรื่องงานบ้าง เรื่องเที่ยวบ้าง",
     "chapter.about.reply": "มีเรื่องนอกตำราให้ลองเสมอ",
     "chapter.about.intro": "รู้จักคนเบื้องหลังงานวิจัย",
@@ -360,32 +336,21 @@ const TRANSLATIONS = {
     "chapter.copied": "คัดลอกแล้ว ไว้คุยกันครับ",
     "chapter.copy.fail": "คัดลอกที่อยู่นี้ได้เลย: punyawee@ahlab.org",
     "cafe.brand": "มุมเล็ก ๆ ของ Bell",
-    "cafe.hello": "ทักทายกัน",
-    "cafe.greeting": "สวัสดีครับ ผมเบล",
+    "cafe.greeting": "สวัสดีครับ ผมเบลล์",
     "cafe.headline": "มีเรื่องให้ชงเสมอ",
     "cafe.name": "Dr. Punyawee Anunpattana",
     "cafe.role": "นักวิจัย",
     "cafe.affiliation": "AHLab · NUS, สิงคโปร์",
     "cafe.lede": "ชอบค้นหาว่าคนเราเรียนรู้กันอย่างไร ผ่าน AI การเล่น และกาแฟดี ๆ สักแก้ว",
     "cafe.explore": "สำรวจงานวิจัย",
-    "cafe.tap": "พักจิบกาแฟ? ลองแตะเบล",
-    "cafe.note.0": "นั่งก่อนครับ มีเรื่องให้คุยอีกเยอะ",
-    "cafe.note.1": "มือหนึ่งถือโคลด์บรูว์ ในหัวมีไอเดียใหม่",
-    "cafe.note.2": "เบลนด์ที่ชอบ? ศาสตร์การเรียนรู้ + AI",
-    "cafe.note.3": "นอกแล็บ: เล่นเกม ออกเที่ยว และตามหาคาเฟ่",
     "cafe.work": "ชงสดจากแล็บ",
-    "cafe.work.desc": "ผลงานวิจัยที่คัดมา",
     "cafe.journey": "จากเมล็ดสู่แก้ว",
-    "cafe.journey.desc": "การศึกษาและประสบการณ์",
     "cafe.beyond": "นอกเวลางาน",
-    "cafe.beyond.desc": "รู้จักคนเบื้องหลังงานวิจัย",
-    "cafe.back": "กลับมาที่โต๊ะกาแฟ",
-    "cafe.menu": "สำรวจเรื่องราวของเบล",
+    "cafe.menu": "สำรวจเรื่องราวของเบลล์",
     "cafe.topics": "หัวข้อในพอร์ตโฟลิโอ",
     "cafe.skip": "ข้ามไปยังเนื้อหา",
     "cafe.theme": "สลับธีมสว่างและมืด",
     "cafe.language": "เปลี่ยนเป็นภาษาอังกฤษ",
-    "cafe.cv": "ขอ CV ทางอีเมล",
     'tab.about':        'เกี่ยวกับ',
     'tab.education':    'การศึกษา',
     'tab.experience':   'ประสบการณ์',
@@ -393,8 +358,6 @@ const TRANSLATIONS = {
     'tab.publications': 'ผลงาน',
     'tab.personality':  'บุคลิกภาพ',
     'tab.connect':      'ติดต่อ',
-    'hero.eyebrow':     'นักวิจัย · CHILL · AHLab, NUS สิงคโปร์',
-    'hero.tagline':     'งานวิจัยที่ค่อย ๆ สกัดว่าคนเราเรียนรู้อย่างไร — เกมมิฟิเคชัน AI และศาสตร์ของการมีส่วนร่วม',
     'about.lede':       'ตั้งใจเบลนด์การศึกษาให้คลีนและเข้มแบบ Cold Brew แช่มาอย่างเนียน ดื่มง่าย ไม่มีขมติดคอ',
     'about.p1':         'งานหลักคือยืนเป็นบาริสต้าหน้าบาร์ Learning Science x AI คั่วระบบ Adaptive Learning ผสม Gamification ให้รสชาติมันคลิก ล็อกโฟกัสคนเรียนให้อยู่หมัดก่อนเอนเนอร์จี้จะดีดตก',
     'about.p2':         'มีเปเปอร์ถูก cite ไปเบา ๆ **141 ครั้ง (h-index 6)** วิจัยวนไปทั้งเรื่อง Challenge mechanics ยัน Game refinement theory (คำนวณ Flow state แบบชั่งน้ำหนักเมล็ดกาแฟระดับทศนิยม)',
@@ -416,7 +379,6 @@ const TRANSLATIONS = {
     'research.gamification':  'การใช้เกมในการศึกษา',
     'research.entertainment': 'การคำนวณเพื่อความบันเทิง & Game Informatics',
     'research.edtech':        'เทคโนโลยีการศึกษาด้วย AI',
-    'link.email':       'อีเมล',
     'link.cv':          'ประวัติย่อ (CV)',
     'link.linkedin':    'LinkedIn',
     'link.github':      'GitHub',
@@ -536,27 +498,62 @@ const markNav = (function initNav() {
 // ─── Pages ──────────────────────────────────────────────────────
 // One page at a time. Without JavaScript the complete, linked CV stays readable.
 (function initPages() {
+  const stage = $('.stage');
   const pages = new Map($$('.ch').map(page => [page.id, page]));
+  const order = [...pages.keys()];
+  const TITLES = '.facts, .always, .fdc, .band h1, .band .sub';
+  const CARDS = '.thesis, .round, .coa, .rs > *, .row, .paper, .cupb, .det, .role, .ph, .sum, .af, .bag, .mail, .adr a, .nextb';
   let current = null;
+
+  // Home ↔ inner page: the water rises or falls and Bell travels to his new place.
+  // Inner ↔ inner: water and Bell stay put; words and cards slide in the direction of the menu.
+  function travel(from, to, was) {
+    const far = from.id === 'home' || to.id === 'home';
+    const side = Math.sign(order.indexOf(to.id) - order.indexOf(from.id));
+    const flow = 'cubic-bezier(.5,0,.1,1)';
+    from.classList.add('leaving');
+    from.inert = true;
+    const still = `translateY(${-was.scroll}px)`;
+    const fade = play(from, [{ transform: still, opacity: 1 }, { transform: still, opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'both' });
+    const left = () => { from.classList.remove('leaving'); from.inert = false; fade.cancel(); };
+    fade.finished.then(left, left);
+    play(stage, [{ height: `${was.height}px` }, { height: `${stage.offsetHeight}px` }], { duration: 620, easing: 'cubic-bezier(.4,0,.1,1)' });
+    if (far) {
+      const sea = $('.sea', to);
+      const level = getComputedStyle(sea).getPropertyValue('--lv');
+      play(sea, [{ height: `${was.sea}px` }, { height: `${sea.offsetHeight}px` }], { duration: 900, easing: flow });
+      $$('.wv', sea).forEach(wave => play(wave, [{ '--lv': was.level }, { '--lv': level }], { duration: 1100, easing: flow }));
+      const bell = $('.pose', to);
+      const now = bell.getBoundingClientRect();
+      play(bell, [{ transformOrigin: '0 0', transform: `translate(${was.bell.left - now.left}px, ${was.bell.top - now.top}px) scale(${was.bell.height / now.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 950 });
+    }
+    $$(TITLES, to).forEach((el, i) => play(el, [{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: (far ? 340 : 60) + i * 60 }));
+    play($('.sayb', to), [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: far ? 620 : 260 });
+    $$(CARDS, to).forEach((el, i) => play(el, [{ opacity: 0, translate: far ? '0 48px' : `${side * 48}px 0` }, { opacity: 1, translate: '0 0' }], { duration: 800, delay: (far ? 260 : 90) + Math.min(i, 7) * 50 }));
+  }
 
   function show(id, navigated = true) {
     if (id === current || !pages.has(id)) return;
-    current = id;
     settle();
+    const from = pages.get(current), to = pages.get(id);
+    const moving = navigated && from && allowsMotion() && !document.hidden;
+    const sea = moving && $('.sea', from);
+    const was = moving && { scroll: scrollY, height: stage.offsetHeight, sea: sea.offsetHeight, level: getComputedStyle(sea).getPropertyValue('--lv'), bell: $('.pose', from).getBoundingClientRect() };
+    current = id;
     pages.forEach((page, key) => page.classList.toggle('cur', key === id));
     $$('.nav a').forEach(link => {
       if (link.hash === `#${id}`) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
     markNav();
-    const page = pages.get(id);
     // Content, URL and focus update at once; motion never delays them.
     if (navigated) {
+      to.inert = false;
       scrollTo({ top: 0, behavior: 'instant' });
-      $('h1', page).focus({ preventScroll: true });
-      play(page, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 320 });
+      $('h1', to).focus({ preventScroll: true });
     }
-    document.dispatchEvent(new CustomEvent('pagechange', { detail: { page } }));
+    if (moving) travel(from, to, was);
+    document.dispatchEvent(new CustomEvent('pagechange', { detail: { page: to } }));
   }
 
   document.addEventListener('click', event => {
@@ -663,89 +660,183 @@ $$('.bookbtn').forEach((button, _, buttons) => {
   hero.addEventListener('pointerleave', () => aim(0));
 })();
 
-// ─── Interim: chapter bodies not rebuilt yet ────────────────────
-(function initEduTimeline() {
-  const timeline = document.querySelector('.edu-timeline');
-  const list     = document.querySelector('.edu-list');
-  if (!timeline || !list) return;
+// ─── Research: a chosen field lights its own ideas ──────────────
+(function initResearch() {
+  const page = $('#research');
+  const panel = $('.desc', page);
+  const reset = $('.rst', page);
+  const fields = $$('.kf', page);
+  let chosen = null;
 
-  const cols  = Array.from(timeline.querySelectorAll('.edu-tl-col'));
-  const items = Array.from(list.querySelectorAll('[data-degree]'));
-
-  // Progressive enhancement: hand control to JS
-  timeline.classList.add('edu-js');
-  list.classList.add('edu-js');
-
-  function activate(key) {
-    cols.forEach(c => {
-      c.classList.toggle('edu-tl-active', c.dataset.for === key);
-      c.setAttribute('aria-pressed', String(c.dataset.for === key));
-    });
-    items.forEach(el => el.classList.toggle('edu-visible', el.dataset.degree === key));
-    list.dispatchEvent(new Event('degreechange', { bubbles: true }));
-  }
-
-  cols.forEach(col => {
-    col.addEventListener('click', () => activate(col.dataset.for));
-    col.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(col.dataset.for); }
-    });
-  });
-
-  activate('phd'); // default: show PhD on load
-})();
-
-(function initKwCloud() {
-  const cloud = document.getElementById('kw-cloud');
-  const panel = document.getElementById('kw-desc-panel');
-  if (!cloud || !panel) return;
-  const buttons = [...cloud.querySelectorAll('.kw-field')];
-  const reset = document.querySelector('.cloud-reset');
-  let selected = null;
-  let reactions = [];
   function choose(field) {
-    selected = field;
-    cloud.classList.toggle('has-focus', Boolean(field));
-    cloud.querySelectorAll('.kw-pill').forEach(pill => pill.classList.toggle('kw-lit', pill.dataset.field === field));
-    buttons.forEach(button => {
-      const active = button.dataset.field === field;
-      button.setAttribute('aria-pressed', String(active));
-      button.setAttribute('aria-controls', 'kw-desc-panel');
-    });
+    chosen = field;
+    panel.classList.toggle('on', Boolean(field));
+    fields.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.field === field)));
+    $$('.kt', page).forEach(tag => tag.classList.toggle('lit', tag.dataset.field === field));
+    $$('.dd, .art', panel).forEach(part => part.classList.toggle('on', part.dataset.field === field));
     reset.hidden = !field;
-    panel.querySelector('.kw-desc-empty').hidden = Boolean(field);
-    panel.querySelectorAll('.kw-desc').forEach(description => description.classList.toggle('kw-desc--active', description.dataset.field === field));
-    reactions.forEach(animation => animation.cancel());
-    reactions = [];
-    if (field && allowsMotion() && Element.prototype.animate) {
-      reactions = [...cloud.querySelectorAll('.kw-tag.kw-lit')].map((tag, index) => tag.animate([
-        { transform: 'translateY(0)' },
-        { transform: 'translateY(-6px)', offset: .4 },
-        { transform: 'translateY(0)' }
-      ], {duration: 440, delay: index * 35, easing: 'ease-out'}));
-    }
+    react(page, Boolean(field));
+    if (!field) return;
+    $$('.kt.lit', page).forEach((tag, i) => play(tag, [{ transform: 'none' }, { transform: 'translateY(-7px)', offset: .4 }, { transform: 'none' }], { duration: 480, delay: i * 40 }));
+    play($('.brew', panel), [{ transform: 'scale(0)' }, { transform: 'none' }], { duration: 800 });
+    play($('.art.on', panel), [{ opacity: 0, transform: 'scale(.2) rotate(-60deg)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 150 });
+    play($('.dd.on', panel), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 480 });
   }
-  buttons.forEach(button => button.addEventListener('click', () => choose(selected === button.dataset.field ? null : button.dataset.field)));
-  reset.addEventListener('click', () => {
-    const previous = buttons.find(button => button.dataset.field === selected);
-    choose(null);
-    previous?.focus();
+
+  fields.forEach(button => {
+    button.disabled = false;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => choose(chosen === button.dataset.field ? null : button.dataset.field));
   });
-  document.addEventListener('motionchange', () => reactions.forEach(animation => animation.cancel()));
-  choose(null);
+  reset.addEventListener('click', () => {
+    const previous = fields.find(button => button.dataset.field === chosen);
+    choose(null);
+    previous.focus();
+  });
+  // Opened notes stay open when the field changes.
+  const notes = $$('.notes', page);
+  notes.forEach(item => item.addEventListener('toggle', () => notes.forEach(other => { other.open = item.open; })));
 })();
 
+// ─── Publications: cards glide to their new places ──────────────
+(function initPapers() {
+  const page = $('#publications');
+  const papers = $$('.paper', page);
+  const pills = $$('.pill', page);
+  const shown = () => papers.filter(paper => !paper.classList.contains('out'));
+  const count = () => { $('.count', page).textContent = text('papers.count').replace('{count}', shown().length); };
 
+  pills.forEach(pill => pill.addEventListener('click', () => {
+    const { era } = pill.dataset;
+    const before = new Map(shown().map(paper => [paper, paper.getBoundingClientRect()]));
+    pills.forEach(other => other.setAttribute('aria-pressed', String(other === pill)));
+    papers.forEach(paper => paper.classList.toggle('out', era !== 'all' && paper.dataset.era !== era));
+    count();
+    settle();
+    shown().forEach(paper => {
+      const was = before.get(paper), now = paper.getBoundingClientRect();
+      if (was) play(paper, [{ translate: `${was.left - now.left}px ${was.top - now.top}px` }, { translate: '0 0' }], { duration: 620 });
+      else play(paper, [{ opacity: 0, translate: '0 24px' }, { opacity: 1, translate: '0 0' }], { duration: 520 });
+    });
+  }));
+  document.addEventListener('langchange', count);
+  count();
+  $('.row', page).hidden = false;
+})();
+
+// ─── Education: the chosen cup fills ────────────────────────────
+(function initDegrees() {
+  const page = $('#education');
+  const cups = $$('.cupb', page);
+  function choose(degree) {
+    cups.forEach(cup => cup.setAttribute('aria-pressed', String(cup.dataset.degree === degree)));
+    $$('.deg', page).forEach(item => item.classList.toggle('on', item.dataset.degree === degree));
+  }
+  cups.forEach(cup => {
+    cup.disabled = false;
+    cup.addEventListener('click', () => {
+      choose(cup.dataset.degree);
+      react(page);
+      play($('.deg.on', page), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 480 });
+    });
+  });
+  choose('phd');
+})();
+
+// ─── Personality: one card turned at a time ─────────────────────
+(function initBlend() {
+  const cards = $$('.bag');
+  function turn(card) {
+    cards.forEach(other => {
+      const on = other === card;
+      const [front, back] = $$('.sd', other);
+      other.setAttribute('aria-pressed', String(on));
+      front.ariaHidden = String(on);
+      back.ariaHidden = String(!on);
+    });
+  }
+  cards.forEach(card => {
+    card.disabled = false;
+    card.addEventListener('click', () => {
+      const open = card.getAttribute('aria-pressed') !== 'true';
+      turn(open ? card : null);
+      if (open) react($('#personality'));
+    });
+  });
+  turn(null);
+})();
+
+// Opening any detail earns Bell's reply.
 $('.stage').addEventListener('click', event => {
-  if (event.target.closest('.edu-tl-col, .kw-field')) react(event.target.closest('.ch'));
+  const summary = event.target.closest('summary');
+  if (summary && !summary.parentElement.open) react(summary.closest('.ch'));
 });
-$('.stage').addEventListener('toggle', event => {
-  if (event.target.matches('details[open]') && event.target.closest('.ch.cur')) react(event.target.closest('.ch'));
-}, true);
-$('.copy-email').hidden = false;
-$('.copy-email').addEventListener('click', async () => {
-  let key = 'chapter.copied';
-  try { await navigator.clipboard.writeText('punyawee@ahlab.org'); } catch { key = 'chapter.copy.fail'; }
-  translate($('.copy-status'), key);
-  react($('#connect'));
-});
+
+// ─── Connect: copy the address ──────────────────────────────────
+(function initCopy() {
+  const button = $('.copy');
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    let key = 'chapter.copied';
+    try { await navigator.clipboard.writeText('punyawee@ahlab.org'); } catch { key = 'chapter.copy.fail'; }
+    translate(button, key);
+    react($('#connect'));
+  });
+  document.addEventListener('pagechange', () => translate(button, 'chapter.copy'));
+})();
+
+// ─── Glass drop ─────────────────────────────────────────────────
+// Swells out of the mouse pointer over things you can touch, and trails it slightly.
+(function initDrop() {
+  const drop = document.createElement('div');
+  drop.className = 'drop';
+  drop.ariaHidden = 'true';
+  const word = drop.appendChild(document.createElement('i'));
+  document.body.append(drop);
+  const SIZE = 92;
+  let goal = null, at = null, moving = false;
+
+  function step() {
+    const pull = allowsMotion() ? .2 : 1;
+    at.x += (goal.x - at.x) * pull;
+    at.y += (goal.y - at.y) * pull;
+    drop.style.transform = `translate(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px)`;
+    moving = Math.abs(goal.x - at.x) + Math.abs(goal.y - at.y) > .3;
+    if (moving) requestAnimationFrame(step);
+  }
+  const hide = () => drop.classList.remove('show');
+  document.addEventListener('pointermove', event => {
+    const thing = event.pointerType === 'mouse' && event.target.closest?.('[data-glass]');
+    if (!thing || event.target.closest('.cta')) return hide();
+    // Held inside the picture or cup, so it never lies over the words beside it.
+    const box = thing.getBoundingClientRect();
+    goal = {
+      x: Math.max(box.left, Math.min(event.clientX + 6, box.right - SIZE)),
+      y: Math.max(box.top, Math.min(event.clientY - SIZE - 6, box.bottom - SIZE))
+    };
+    word.textContent = text(`glass.${thing.dataset.glass}`);
+    if (!drop.classList.contains('show')) at = { ...goal };
+    drop.classList.add('show');
+    if (!moving) step();
+  });
+  root.addEventListener('pointerleave', hide);
+  addEventListener('scroll', hide, { passive: true });
+  document.addEventListener('pagechange', hide);
+})();
+
+// ─── Print: open every detail, then put each back ───────────────
+(function initPrint() {
+  let before = [];
+  addEventListener('beforeprint', () => {
+    if (before.length) return; // some browsers announce one print twice
+    before = $$('details').map(item => [item, item.open, item.name]);
+    // Named groups allow one open detail at a time, so the names step aside first.
+    before.forEach(([item]) => item.removeAttribute('name'));
+    before.forEach(([item]) => { item.open = true; });
+  });
+  addEventListener('afterprint', () => {
+    before.forEach(([item, open]) => { item.open = open; });
+    before.forEach(([item, , name]) => { if (name) item.name = name; });
+    before = [];
+  });
+})();
