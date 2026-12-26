@@ -99,8 +99,9 @@ An inner page is `header.sea.band` + `.w.body` (content, then the `a.nextb.go` l
 
 - **Name:** Punyawee Anunpattana (Bell)
 - **Role:** Research Fellow, Augmented Human Lab, NUS Singapore
-- **PhD:** Information Science, JAIST (2018–2023)
-- **B.Eng.:** Information and Communication Technology, SIIT, Thammasat University (2014–2018)
+- **Ph.D.:** Information Science — Entertainment Computing & Game-Based Learning, JAIST (2020–2023)
+- **M.S.:** Information Science, JAIST (2018–2020)
+- **B.Eng.:** Electronics and Communication Engineering, SIIT, Thammasat University (2013–2017)
 - **Thesis:** "Analyzing Learning Process on Educational Assessment and Its Theoretical Concepts Using Motion in Mind" — https://dspace.jaist.ac.jp/dspace/bitstream/10119/18418/2/paper.pdf
 - **Email:** punyawee@ahlab.org
 - **LinkedIn:** linkedin.com/in/bell-punyawee
