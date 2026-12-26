@@ -2,115 +2,98 @@
 
 ## Project Overview
 
-Personal academic portfolio for **Punyawee Anunpattana** (nickname: Bell), Research Fellow at the Augmented Human Lab (AHLab), National University of Singapore.
+Personal academic portfolio for **Punyawee Anunpattana** (nickname: Bell, in Thai **เบลล์**), Research Fellow at the Augmented Human Lab (AHLab), National University of Singapore.
 
-**Stack:** Plain HTML + CSS + JavaScript — no framework, no build step, no npm.
+**Stack:** Plain HTML + CSS + JavaScript — no framework, no build step, no npm, no external requests.
 Open `index.html` directly in a browser, or serve with any static host.
+
+`AGENTS.md` is the same document for other assistants. Change both together.
 
 ---
 
 ## File Map
 
-| File         | Purpose                                          |
-|--------------|--------------------------------------------------|
-| `index.html` | All page content — text, links, structure        |
-| `style.css`  | All styling — design tokens in `:root`           |
-| `script.js`  | Icosahedron animation + scroll-reveal            |
-| `DESIGN-starbucks.md` | **Source of truth** for the design system    |
-| `.impeccable.md` | Design context — audience, voice, principles      |
-| `Design.md`  | Design system reference (colors, type, layout)   |
-| `GUIDE.md`   | How to modify content and deploy to GitHub Pages |
+| File | Purpose |
+|------|---------|
+| `index.html` | All content and structure, plus the inline SVG sprite (`#i-*` icons, `#t-*` coffee cups) |
+| `style.css` | All styling — design tokens in `:root` and `[data-theme="dark"]` |
+| `script.js` | `TRANSLATIONS` (EN + TH), page switching, motion, and one small block per page |
+| `fonts/` | Self-hosted Prompt and Noto Sans Thai (WOFF2) with their licences |
+| `bell.webp`, `bell-coffee.webp` | Bell cut out, without and with coffee (made from the two `bell-chibi*.png` originals) |
+| `photo.jpg`, `ver1.png`, `ver1b.png` | Portrait; thesis front and back cover |
+| `Design.md` | The AB1 design system in short |
+| `.impeccable.md` | Audience, voice, principles |
+| `GUIDE.md` | How to edit content and deploy |
+| `DESIGN-starbucks.md` | Earlier design system. **Superseded by AB1**; background only |
+
+When `style.css` or `script.js` changes, raise the `?v=` value on both links in `index.html`.
 
 ---
 
-## Design Intent
+## Design Intent: "AB1"
 
-**Starbucks-inspired — warm cream canvas + four-tier green system.**
-Full spec in `DESIGN-starbucks.md`; that file is the source of truth.
+A white page where green water rises and falls, and Bell stands in it. Home is mostly
+page with water at the bottom; an inner page is a band of water that holds its title.
 
-The greens are **role-mapped** — this is the point of the system. Do not collapse
-them into "one brand green".
+Four rules that must never break:
 
-| Token | Value | Role |
-|-------|-------|------|
-| `--bg` | `oklch(99.2% 0.003 160)` | Near-white page canvas (not pure `#fff` — carries a trace of brand hue) |
-| `--surface` | `#F4F2ED` | Warm cream cards — they must read *on* the white page |
-| `--bg-tinted` | `#edebe9` | Ceramic — hover, deeper zones |
-| `--primary` | `#006241` | Starbucks Green — headings, tabs, icons, links |
-| `--accent` | `#00754A` | Green Accent — interactive / "now" signal |
-| `--house` | `#1E3932` | House Green — deep bands, footer |
-| `--primary-dim` / `--primary-light` | `#d4e9e2` | Green Light — icon containers, focus rings |
-| `--gold` | `#cba258` | Ceremony only — borders, and gold on dark |
-| `--gold-ink` | `#856121` | Gold **text on light surfaces** (see note below) |
-| `--text` | `rgba(0,0,0,0.87)` | Text Black — never pure black |
-| `--text-2` | `#33433d` | Rewards Green — muted slate body copy |
-| `--text-3` | `rgba(0,0,0,0.58)` | Text Black Soft — metadata |
+1. **Water never crosses text.**
+2. **Every page looks finished with motion off.**
+3. **Everything is rounded.** No sharp corners.
+4. **Glass lies only over pictures, cups and the header**, never over text.
 
-- **Two golds, deliberately.** The doc's `#cba258` is calibrated for dark-green
-  surfaces (5.25:1 there, but only **2.08:1 on cream** — fails WCAG AA). Gold *text*
-  on a light surface must use `--gold-ink`. Gold is for achievement moments only
-  (award badge, citation pill, thesis label) — never a general accent.
-- **Geometry:** `--r-card: 12px` for anything holding content, `--r-pill: 50px` for
-  anything label-shaped, `50%` for circular icon containers. No other radii.
-- **No coloured side-stripes.** `border-left`/`border-right` wider than 1px as an
-  accent is banned — it is the most overused AI design tell. Use a full hairline
-  border, a background tint, or hover motion instead.
-- **Width:** `--max-w: min(1320px, 94vw)`. The page uses the screen; prose is capped
-  separately in `ch` (68–80ch) so lines stay readable. Do not cap prose in `em`.
-- **Elevation:** always layer 2–3 low-alpha shadows (`--shadow-card`, `--shadow-nav`,
-  `--shadow-lift`). Never one heavy drop shadow.
-- **`scale(0.95)`** is the universal button/row active state.
-- Canvas icosahedron ACCENT: `'0, 117, 74'` (the `#00754A` RGB triple in `script.js`)
-- Font: System font stack (`-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', sans-serif`) with `letter-spacing: -0.01em` on `body` — hierarchy via weight and size only
+| Token | Light | Dark | Role |
+|-------|-------|------|------|
+| `--bg` | `#ffffff` | `#0d241b` | Page |
+| `--card` | `#f6f0e6` | `#17352a` | Cards, nav track, circles |
+| `--pour` | `#00573d` | `#d8efe4` | Water, the chosen state, the main button |
+| `--on` / `--onsoft` | `#ffffff` / `#cfe6db` | `#0d2a1f` / `#2c5141` | Text and quiet text on `--pour` |
+| `--ink` / `--soft` | `#14231c` / `#545a50` | `#f2faf6` / `#b9cfc5` | Text and quiet text |
+| `--line` | `#e2d8c7` | `#2c4d40` | Hairlines |
+| `--acc` / `--onacc` | `#ecdabd` / `#38261a` | `#d9bf97` / `#2c1c10` | Latte: feed button, lit keywords, awards, hover, next page |
+| `--cup` `--ring` `--cof` `--crema` `--milk` `--lift` | | | Coffee artwork only |
 
-Do not change the overall aesthetic without the user's approval. Do not introduce
-glassmorphism, gradients (the system is solid color-block throughout), or
-blue/purple/cyan color schemes.
+- **Chosen = `--pour`. Hover or highlight = `--acc`.** A card that becomes chosen also
+  remaps `--ink`, `--soft` and `--focus`, so its contents and focus ring stay readable.
+- **Radius:** `--r-card` 36px (smaller on phones), `--r-pill` 50px, `--r-book` 12px, or 50%.
+- **Type:** Prompt 500/600 for headings (`--head`); system font for Latin body text; Noto
+  Sans Thai for Thai. All self-hosted. Never tighten Thai tracking the way Latin is.
+- **Solid colour.** The only gradient is the highlight in the glass drop.
+- **No coloured side stripes** (`border-left`/`border-right` as an accent).
+- **Hover** styles live only inside `@media (hover: hover)`.
+- **Glass** needs a solid fallback outside `@supports (backdrop-filter: blur(1px))`. Its
+  text is always `#14231c`, since the picture below does not change with the theme. The
+  header has no `backdrop-filter` at 820px and below, because it would trap the fixed nav.
 
-**Dark mode exists** (`[data-theme="dark"]`, toggled in the nav and persisted). It
-remaps the canvas to House Green. The design doc has no dark variant — this is a
-deliberate extension. Keep both themes passing WCAG AA when changing colors.
+Do not change the overall look without the user's approval.
 
 ---
 
-## Content Locations (all in `index.html`)
+## Pages
 
-| What to change          | Where to find it                                  |
-|-------------------------|---------------------------------------------------|
-| Name                    | `.name` spans in `.hero`                          |
-| Nickname / location     | `.name-sub`                                       |
-| Role / tagline          | `.tagline`                                        |
-| About bio               | `.lede`, `.about-body` paragraphs, `.about-aside`  |
-| Education degrees       | `.edu-item` divs in `#education` (02)             |
-| Thesis abstract/link    | `.thesis-book` in `#education` (02)               |
-| Experience roles        | `.exp-item` divs in `#experience` (03)            |
-| Research keywords       | `.kw-cloud` pills + `.kw-desc` panels in `#research` (04) |
-| Publications            | `.pub-item` articles in `#publications` (05)      |
-| Personality types       | `.persona-card` divs in `#personality` (06)       |
-| Links / URLs            | `.link-row` anchors in `#connect` (07)            |
-| Photo                   | `.photo-wrap` — see comment in HTML               |
-| Tab labels              | `.tab` anchors in `.tab-nav`                      |
-| Footer name             | `<footer>` text                                   |
+One page is shown at a time. `initPages()` adds `.js` to `<html>`; until then, and in
+print, every page is visible. The hash selects the page.
 
-## Sections (7 total — academic CV priority order)
+| ID | Content | Interaction |
+|----|---------|-------------|
+| `#home` | `.hero`, `.thesis`, citations `.round`, `.coasters` | Feed Bell; flip the cover |
+| `#research` | `.cloud` (4 `.kf` fields, 20 `.kt` keywords) and `.desc` panel | A field lights its keywords and fills the cup |
+| `#publications` | 5 `.paper` cards | Year filters; circle **area** follows citations |
+| `#education` | 3 `.cupb` cups and `.deg` details | The chosen cup fills; the thesis unfolds |
+| `#experience` | 5 `.role` details | One open at a time |
+| `#about` | `.ph` portrait and two `.af` details | Glass panel on the portrait |
+| `#personality` | 2 `.bag` cards | Flip, one at a time |
+| `#connect` | `.mail` and `.adr` links | Copy the address |
 
-| # | ID             | Content                                                          |
-|---|----------------|------------------------------------------------------------------|
-| 01 | `#about`      | Three zones: `.about-rail` (photo + socials) · `.lede` spanning · `.about-body` + `.about-aside` margin note |
-| 02 | `#education`  | Interactive degree timeline + thesis book + degree detail        |
-| 03 | `#experience` | Vertical timeline of roles (JS-drawn connectors)                 |
-| 04 | `#research`   | Keyword cloud + sticky description panel (click to focus)        |
-| 05 | `#publications` | 5 papers in a 2-up grid + gold citation pills + Scholar link   |
-| 06 | `#personality` | Enneagram Type 3 + ENFJ/INFJ character cards                    |
-| 07 | `#connect`    | 7 links with 36px circular icon containers                      |
+An inner page is `header.sea.band` + `.w.body` (content, then the `a.nextb.go` link).
 
-Sections **06 and 07 share one row** inside `.section-pair` (≥901px; stacked below).
-Because they sit at the same vertical position, the tab scroll-spy can never
-distinguish "scrolled to Connect" from "scrolled to Personality" — clicking the tab
-is handled explicitly via `lastClicked` in `initTabs()`. This is inherent, not a bug.
+## Content Rules
 
-The nav also carries a **theme toggle** (light / dark) and a **TH/EN language
-toggle** driven by `data-i18n` attributes; both live in `.nav-controls`.
+- **`index.html` is the source of facts.** If this file or another document differs, `index.html` wins.
+- **Every visible string needs a `data-i18n` key with both an `en` and a `th` entry** in
+  `TRANSLATIONS`; labels use `data-i18n-aria`. `**bold**` and `*italic*` work in a string.
+  Paper titles, degrees, job titles, institutions and dates stay in English, without keys.
+- **Voice:** prose is playful and coffee-themed (see `.impeccable.md`). Structured data stays plain.
 
 ## Real Profile Info
 
@@ -127,95 +110,47 @@ toggle** driven by `data-i18n` attributes; both live in `.nav-controls`.
 
 ---
 
-## Style Rules
+## Code Rules
 
-- **Colors:** Only change via CSS custom properties in `:root` at the top of `style.css`.
-  Never hardcode a hex in a component rule — that is what forced the old thesis-book
-  dark-mode override block, and it has been removed.
-- **Accent in canvas:** Must also update `ACCENT` constant in `script.js` when changing `--accent`
-- **Spacing:** Use existing `--sp-*` tokens; avoid arbitrary pixel values
-- **Radius:** Use `--r-card` / `--r-pill` / `50%`. Do not introduce new radius values.
-- **Shadows:** Use `--shadow-card` / `--shadow-nav` / `--shadow-lift`
-- **Fonts:** System font stack only — do not add Google Fonts or web fonts
-- **Contrast:** Any color change must keep both themes at WCAG AA (4.5:1 for body
-  text, 3:1 for large). Gold on light surfaces is the known trap — use `--gold-ink`.
-  When auditing contrast in the browser, resolve colours through a canvas — `--bg`
-  is `oklch()` and naive parsing of `getComputedStyle` reports nonsense ratios.
-- **Copy:** Every user-visible string needs a `data-i18n` key with **both** an `en`
-  and a `th` entry in `TRANSLATIONS` (`script.js`). A missing key silently falls
-  back to the other language.
-- **Voice:** The prose is deliberately playful and coffee-themed (see `.impeccable.md`).
-  Structured data — publication titles, institutions, dates — stays plain.
+- **Colours** only through the tokens. Never hardcode a hex in a component rule (the glass is the one exception).
+- **Contrast:** WCAG AA in both themes (4.5:1, or 3:1 for large text and focus rings).
+- **Icons:** never emoji. Use `<svg class="i"><use href="#i-name"/></svg>`; stroke style, `currentColor`.
+- **Motion:** every scripted animation goes through `play()`, which respects the motion
+  button and `prefers-reduced-motion` and can be cancelled by `settle()`. Content, URL
+  and focus change at once; motion never delays them. Check `allowsMotion()` for anything else.
+- **Waves** animate only `--ph`. `--lv` is the water level.
+- **Without JavaScript** everything must be readable, and controls that need it stay `hidden` or `disabled`.
+- **Print** shows every page, detail and card back. `initPrint()` opens the details and restores them.
+- **Bell's replies:** call `react(page)` after a choice. Texts are `chapter.<page>.note` and `.reply`.
+- **Glass drop:** put `data-glass="feed|flip|pour|open"` on a picture or cup to give it one.
+- **Storage keys:** `theme`, `lang`, `coffee-motion`, `bell-cold-brews`. Do not rename them.
 
----
+## Traps
 
-## Icon Rules (STRICT)
-
-- **Never** use emoji as icons. Zero exceptions.
-- Use **inline SVG stroke icons** only — Lucide/Heroicons outline style
-- `stroke-width="1.75"`, `fill="none"`, `stroke="currentColor"`
-- In link rows and education items: 36px **circular** (`border-radius: 50%`) container, `--primary-dim` (Green Light) background, `--primary` stroke
-- In tab nav: icons are inline (no container), inherit tab color via `currentColor`
-
-## Motion
-
-Four effects, all pure CSS and all optional by design:
-
-| Effect | How | Fallback |
-|--------|-----|----------|
-| Scroll-progress bar | `.accent-bar` + `animation-timeline: scroll()` | one-shot reveal |
-| Swash under "Bell" | inline SVG + `stroke-dashoffset` | drawn, unanimated |
-| Card hover lift/tilt | `transform` on hover | none needed |
-| Section reveals | `animation-timeline: view()` | content simply visible |
-
-### Grid placement gotcha
-
-`.about-profile` places four items in a 3×2 grid and **nothing spans rows** on
-purpose. An earlier version had `.about-body { grid-row: 1 / span 2 }`; the browser
-distributes a spanning item's height across the rows it covers, which inflated row 1
-to 356px against a 250px photo and pushed the social icons 130px down. If you add an
-item here, give it an explicit single-row placement.
-
-Two more layout rules worth keeping:
-- `.pub-more` must stay **outside** `.pub-list` — inside, the 2-column grid lays the
-  Scholar link out as if it were a sixth paper.
-- In the two-column Education view the book's `margin-block` is zeroed, or its top
-  edge sits 32px below the degree detail beside it.
-
-**Sections are visible by default**; reveals are added only inside
-`@supports (animation-timeline: view())`. Never reintroduce `.section { opacity: 0 }`
-— that made content depend on JS, so a script failure blanked the page.
-
-Note: `.tab-nav { top: 3px }` must stay in an `@supports` block placed **after**
-`.tab-nav`'s own `top: 0`, or the later rule wins and the bar overlaps the nav.
+- `.ch { scroll-margin-top: 100vh }` under `.js` stops the browser from jumping to the hash.
+- `name` on `<details>` lets the browser keep one open. Printing removes it for a moment, or only one would open.
+- The phone rules are inside `max-width: 820px`, and **paper is narrower than that**, so they also apply in print.
+- `.paper .c` is reversed on screen so that "78 cited" is read in the right order.
+- Long titles on 320px phones sit close to Bell. Check "Publications" after changing `.band h1`.
 
 ## Common Tasks
 
-**Add a new link:**
-Copy an existing `.link-row` in `#connect`, replace the SVG inside `.link-icon`, update `href`, `.link-name`, `.link-desc`.
+**Add a paper:** copy an `.paper` article in `#publications`; set `data-era` (`recent` or
+`early`), and `--sz` to √(citations ÷ the highest count) × 132px. The highest one has
+`.hot` and shows its number in the circle. If the highest count changes, update every `--sz`.
 
-**Add a new section:**
-Follow the `<section class="section">` pattern with `.section-head` header. Increment the `<span class="n">` number.
+**Add a role:** copy a `.role` in `#experience` and add its text as `chapter.experience.detail.N`.
 
-**Change the accent color:**
-1. Update `--accent` in `:root` of `style.css`
-2. Update `ACCENT` on the marked line in `script.js` (use `r, g, b` format — currently `'0, 117, 74'`)
+**Add a link:** copy an `<a>` in `.adr` in `#connect` and add its `link.*` key.
 
-**Change rotation speed:**
-In `script.js`, adjust `SPEED` (lower = slower). Also `TILT` for the static viewing angle.
+**Change citation totals:** `141` in `.round` on Home, `cite.summary`, `link.scholar.desc` and `about.p2`, in both languages.
 
-**Update thesis link:**
-In `#education`, find `.thesis-link` anchor and update the `href` attribute.
-
-**Add a publication / paper:**
-Copy an existing `.pub-item` in `#publications`, update year, title, and author/citation info.
+**Change a colour:** edit the token in both themes, then check contrast.
 
 ---
 
 ## What NOT to change without asking
 
-- The icosahedron geometry in `script.js` (it is mathematically exact)
-- The `clamp()` spacing system (it handles all screen sizes)
-- The `IntersectionObserver` scroll-reveal logic
-- The thesis book SVG (it is the same mathematical projection as the canvas)
-- The role mapping of the four greens — collapsing them into one green flattens the system
+- The four rules under Design Intent, and the roles of `--pour` and `--acc`
+- Facts, links and Thai wording
+- The storage keys

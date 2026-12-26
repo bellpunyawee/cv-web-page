@@ -1,29 +1,42 @@
-# Design System
+# Design System: AB1
 
-> **This file is a pointer, not a spec.**
->
-> It previously duplicated the design system and fell two redesigns out of date
-> (it still described a Persona-red palette with Google-Font serifs long after the
-> site had moved on). Duplicated design docs rot. There are now two sources of
-> truth and no third copy:
->
-> | For | Read |
-> |-----|------|
-> | The design system itself — palette, type, components, do's and don'ts | `DESIGN-starbucks.md` |
-> | How this site maps onto it — tokens, file map, section list, rules | `CLAUDE.md` |
-> | Editing content and deploying | `GUIDE.md` |
+> This file describes the design in short. `style.css` holds the exact values, and
+> `CLAUDE.md` holds the token table and the rules for changing the code.
+> `DESIGN-starbucks.md` describes an earlier design and no longer applies where it differs.
 
-## The short version
+## The idea
 
-Starbucks-inspired: a warm cream canvas (`#f2f0eb`) with a **role-mapped four-tier
-green system** — Starbucks Green `#006241` for headings, Green Accent `#00754A` for
-interactive, House Green `#1E3932` for the footer band, Green Light `#d4e9e2` for
-tints and icon containers. Gold `#cba258` is reserved for achievement moments only.
+A white page, green water, and Bell standing in it. On Home the water fills the lower
+part of the first screen and rises a little with each cold brew. On an inner page it
+becomes a band that holds the title. Moving between Home and an inner page raises or
+lowers the water, and Bell travels to his new place.
 
-Cards are white at `12px`; anything label-shaped is a `50px` pill; icon containers
-are circles. Elevation is always 2–3 layered low-alpha shadows, never one heavy drop.
-`scale(0.95)` is the universal active state. No gradients — the system is solid
-color-block throughout.
+## Four rules
 
-Every colour lives in `:root` in `style.css`. The one value that must be kept in
-sync by hand is `ACCENT` in `script.js` (the icosahedron), currently `'0, 117, 74'`.
+1. Water never crosses text.
+2. Every page looks finished with motion off.
+3. Everything is rounded.
+4. Glass lies only over pictures, cups and the header, never over text.
+
+## Colour
+
+Three colours do the work, and each has one job:
+
+- **Cream** (`--card`): things you can read or open.
+- **Green** (`--pour`): water, and whatever is chosen now.
+- **Latte** (`--acc`): what answers you, such as hover, lit keywords, awards and the next page.
+
+Dark mode swaps the values, not the jobs: the water becomes pale mint on deep green.
+Surfaces are solid. Coffee artwork has its own colours, used nowhere else.
+
+## Shape and type
+
+Cards have a 36px radius, labels and buttons are pills, and pictures sit in circles.
+Headings use Prompt, large and tight; body text uses the reader's system font, and Thai
+uses Noto Sans Thai with looser lines. Nothing has an outline unless it is a small keyword.
+
+## Motion
+
+Things pour, fill, flip and glide. A chosen cup fills, a card turns, papers slide to
+their new places. Motion follows an action, can be interrupted, and never holds back
+content. The pause button and the device setting both turn it off.
