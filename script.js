@@ -1,162 +1,40 @@
 'use strict';
+const root = document.documentElement;
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
 const preferences = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
   set(key, value) { try { localStorage.setItem(key, value); } catch { /* Session-only preference. */ } }
 };
-const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// ─── Motion ─────────────────────────────────────────────────────
+// Every scripted animation goes through play(), so all of them can be cancelled at once.
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+const EASE_OUT = 'cubic-bezier(.16,1,.3,1)';
+const running = new Set();
 function allowsMotion() {
-  const state = document.documentElement.dataset.motion;
+  const state = root.dataset.motion;
   return state ? state === 'running' : !motionQuery.matches;
 }
+function play(element, frames, options = {}) {
+  if (!element?.animate || !allowsMotion() || document.hidden) return null;
+  const animation = element.animate(frames, { duration: 600, easing: EASE_OUT, fill: 'backwards', ...options });
+  running.add(animation);
+  const done = () => running.delete(animation);
+  animation.finished.then(done, done);
+  return animation;
+}
+function settle() {
+  running.forEach(animation => animation.cancel());
+  running.clear();
+}
+document.addEventListener('motionchange', () => { if (!allowsMotion()) settle(); });
 
-// ─── Footer year ────────────────────────────────────────────────
-document.getElementById('year').textContent = new Date().getFullYear();
+$('#year').textContent = new Date().getFullYear();
+$('.when').hidden = false;
 
-// ─── Icosahedron wireframe ───────────────────────────────────────
-//
-// An icosahedron has 12 vertices arranged as three mutually
-// perpendicular golden rectangles. The golden ratio phi = (1+√5)/2
-// appears naturally in its geometry — fitting for a portfolio on
-// Entertainment Computing.
-//
-(function initPolyhedron() {
-  const canvas = document.getElementById('polyhedron');
-  if (!canvas) return;
-
-  const ctx  = canvas.getContext('2d');
-  const W    = canvas.width;
-  const H    = canvas.height;
-  const cx   = W / 2;
-  const cy   = H / 2;
-  const S    = W * 0.37;
-
-  const phi = (1 + Math.sqrt(5)) / 2;
-
-  const raw = [
-    [ 0,  1,  phi], [ 0, -1,  phi], [ 0,  1, -phi], [ 0, -1, -phi],
-    [ 1,  phi,  0], [-1,  phi,  0], [ 1, -phi,  0], [-1, -phi,  0],
-    [ phi,  0,  1], [-phi,  0,  1], [ phi,  0, -1], [-phi,  0, -1]
-  ];
-
-  const norm  = Math.sqrt(1 + phi * phi);
-  const verts = raw.map(([x, y, z]) => [x / norm, y / norm, z / norm]);
-
-  const edgeD2 = 4 / (norm * norm);
-  const edges  = [];
-
-  for (let i = 0; i < verts.length; i++) {
-    for (let j = i + 1; j < verts.length; j++) {
-      const dx = verts[i][0] - verts[j][0];
-      const dy = verts[i][1] - verts[j][1];
-      const dz = verts[i][2] - verts[j][2];
-      if (Math.abs(dx * dx + dy * dy + dz * dz - edgeD2) < 0.001) {
-        edges.push([i, j]);
-      }
-    }
-  }
-
-  let angle = 0;
-  const TILT  = 0.38;
-  const SPEED = 0.0032;
-
-  // Green Accent — matches CSS --accent: #00754A
-  const ACCENT = '0, 117, 74';
-
-  function rotY([x, y, z], a) {
-    const c = Math.cos(a), s = Math.sin(a);
-    return [x * c + z * s, y, -x * s + z * c];
-  }
-
-  function rotX([x, y, z], a) {
-    const c = Math.cos(a), s = Math.sin(a);
-    return [x, y * c - z * s, y * s + z * c];
-  }
-
-  function project([x, y]) {
-    return [cx + x * S, cy - y * S];
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-
-    const rotated = verts.map(v => rotX(rotY(v, angle), TILT));
-    const proj    = rotated.map(project);
-
-    // Painter's algorithm: sort edges back-to-front for depth
-    const sorted = edges
-      .map(([i, j]) => ({ i, j, z: (rotated[i][2] + rotated[j][2]) * 0.5 }))
-      .sort((a, b) => a.z - b.z);
-
-    for (const { i, j, z } of sorted) {
-      const alpha = (0.1 + (z + 1) * 0.3).toFixed(2);
-      ctx.beginPath();
-      ctx.moveTo(...proj[i]);
-      ctx.lineTo(...proj[j]);
-      ctx.strokeStyle = `rgba(${ACCENT}, ${alpha})`;
-      ctx.lineWidth   = 0.8;
-      ctx.stroke();
-    }
-
-    for (let i = 0; i < rotated.length; i++) {
-      const alpha = (0.18 + (rotated[i][2] + 1) * 0.28).toFixed(2);
-      ctx.beginPath();
-      ctx.arc(...proj[i], 1.8, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${ACCENT}, ${alpha})`;
-      ctx.fill();
-    }
-
-    angle += SPEED;
-    requestAnimationFrame(draw);
-  }
-
-  draw();
-})();
-
-// ─── Thesis cover flip ───────────────────────────────────
-(function initCoverFlip() {
-  const flipper = document.querySelector('.thesis-cover-flipper');
-  if (!flipper) return;
-  const hint = document.querySelector('.thesis-flip-hint');
-  const label = document.querySelector('.thesis-face-label');
-  const imageLink = document.querySelector('.thesis-image-link');
-  flipper.disabled = false;
-  hint.hidden = false;
-
-  function toggle() {
-    const flipped = flipper.classList.toggle('flipped');
-    flipper.setAttribute('aria-pressed', flipped);
-    const key = flipped ? 'shelf.back' : 'shelf.front';
-    label.dataset.i18n = key;
-    setText(label, TRANSLATIONS[document.documentElement.lang][key]);
-    imageLink.href = flipped ? 'ver1b.png' : 'ver1.png';
-  }
-
-  flipper.addEventListener('click', toggle);
-})();
-
-// ─── Theme toggle ────────────────────────────────────────────────
-(function initTheme() {
-  const root = document.documentElement;
-  const btn  = document.querySelector('.theme-toggle');
-  if (!btn) return;
-
-  const saved       = preferences.get('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-  function applyTheme(t) {
-    root.setAttribute('data-theme', t);
-    preferences.set('theme', t);
-  }
-
-  applyTheme(saved || (prefersDark ? 'dark' : 'light'));
-
-  btn.addEventListener('click', () => {
-    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-  });
-})();
-
-// ─── Language switcher ───────────────────────────────────────────
-// Values use literal characters (& ampersand, middle dot) so
+// ─── Language ───────────────────────────────────────────────────
 // Translations are applied as text nodes, never innerHTML, so a string can
 // never inject markup. `**…**` is promoted to <strong> by building a real
 // element — that keeps one dictionary key per sentence, which matters because
@@ -177,6 +55,12 @@ function setText(el, str) {
 
 const TRANSLATIONS = {
   en: {
+    'tab.home': 'Home',
+    'cite.summary': 'citations, h-index 6',
+    'glass.feed': 'Feed',
+    'glass.flip': 'Flip',
+    'glass.pour': 'Pour',
+    'glass.open': 'Open',
     'papers.filter': 'Filter publications',
     'papers.all': 'All papers',
     'papers.count': '{count} papers to explore',
@@ -196,7 +80,7 @@ const TRANSLATIONS = {
     "shelf.hint": "Try clicking the book",
     "shelf.front": "Front cover",
     "shelf.back": "Research map",
-    "shelf.read": "Read thesis ↗",
+    "shelf.read": "Read thesis",
     "shelf.enlarge": "View cover full size ↗",
     "cloud.label": "Research areas — choose a field to explore",
     "cloud.hint": "Choose a field. Follow the connected ideas.",
@@ -356,6 +240,12 @@ const TRANSLATIONS = {
     'link.ahlab':       'AHLab Profile',
   },
   th: {
+    'tab.home': 'หน้าแรก',
+    'cite.summary': 'ครั้งที่ถูกอ้างอิง, h-index 6',
+    'glass.feed': 'เติม',
+    'glass.flip': 'พลิกดู',
+    'glass.pour': 'รินดู',
+    'glass.open': 'เปิดดู',
     'papers.filter': 'กรองผลงานตามปี',
     'papers.all': 'ผลงานทั้งหมด',
     'papers.count': 'มี {count} เรื่องให้ลองอ่าน',
@@ -375,7 +265,7 @@ const TRANSLATIONS = {
     "shelf.hint": "ลองคลิกที่หนังสือดู",
     "shelf.front": "ปกหน้า",
     "shelf.back": "แผนภาพงานวิจัย",
-    "shelf.read": "อ่านวิทยานิพนธ์ ↗",
+    "shelf.read": "อ่านวิทยานิพนธ์",
     "shelf.enlarge": "ดูภาพปกขนาดเต็ม ↗",
     "cloud.label": "หัวข้องานวิจัย เลือกเพื่อสำรวจแนวคิดที่เชื่อมโยงกัน",
     "cloud.hint": "เลือกหัวข้อ แล้วตามไปดูแนวคิดที่เชื่อมโยงกัน",
@@ -536,55 +426,57 @@ const TRANSLATIONS = {
   }
 };
 
-(function initLang() {
-  const root = document.documentElement;
-  const btn  = document.querySelector('.lang-toggle');
-  if (!btn) return;
+const text = key => TRANSLATIONS[root.lang]?.[key] ?? TRANSLATIONS.en[key];
+// Point an element at another string; it then follows language changes by itself.
+function translate(el, key) {
+  el.dataset.i18n = key;
+  setText(el, text(key));
+}
 
-  let lang = preferences.get('lang') === 'th' ? 'th' : 'en';
-
-  function applyLang(l) {
-    lang = l;
-    root.setAttribute('lang', l === 'th' ? 'th' : 'en');
-    root.setAttribute('data-lang', l);
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      const t = TRANSLATIONS[l]?.[key];
-      if (t !== undefined) setText(el, t);
-    });
-    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
-      const label = TRANSLATIONS[l]?.[el.dataset.i18nAria];
-      if (label) el.setAttribute('aria-label', label);
-    });
-    btn.textContent = l === 'en' ? 'TH' : 'EN';
-    preferences.set('lang', l);
+(function initLanguage() {
+  const button = $('.lang-toggle');
+  function apply(lang) {
+    root.lang = lang;
+    root.dataset.lang = lang;
+    $$('[data-i18n]').forEach(el => { if (text(el.dataset.i18n) !== undefined) setText(el, text(el.dataset.i18n)); });
+    $$('[data-i18n-aria]').forEach(el => { if (text(el.dataset.i18nAria)) el.setAttribute('aria-label', text(el.dataset.i18nAria)); });
+    button.textContent = lang === 'en' ? 'ไทย' : 'EN';
+    button.lang = lang === 'en' ? 'th' : 'en';
+    preferences.set('lang', lang);
+    document.dispatchEvent(new Event('langchange'));
   }
-
-  btn.addEventListener('click', () => applyLang(lang === 'en' ? 'th' : 'en'));
-  applyLang(lang);
+  button.hidden = false;
+  button.addEventListener('click', () => apply(root.lang === 'en' ? 'th' : 'en'));
+  apply(preferences.get('lang') === 'th' ? 'th' : 'en');
 })();
 
-// Ambient motion is optional and pauses when the page is not visible.
+// ─── Theme ──────────────────────────────────────────────────────
+(function initTheme() {
+  const button = $('.theme-toggle');
+  function apply(theme) {
+    root.dataset.theme = theme;
+    preferences.set('theme', theme);
+  }
+  apply(preferences.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  button.hidden = false;
+  button.addEventListener('click', () => apply(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+})();
+
+// ─── Motion button ──────────────────────────────────────────────
 (function initMotionControl() {
-  const button = document.querySelector('.motion-toggle');
-  const label = button.querySelector('.motion-state');
+  const button = $('.motion-toggle');
   const saved = preferences.get('coffee-motion');
   let choice = ['running', 'paused'].includes(saved) ? saved : null;
-  function render() {
-    const off = !allowsMotion();
-    const key = off ? (!choice && motionQuery.matches ? 'motion.reduced' : 'motion.play') : 'motion.pause';
-    const text = TRANSLATIONS[document.documentElement.lang][key];
+  function label() {
+    const key = allowsMotion() ? 'motion.pause' : !choice && motionQuery.matches ? 'motion.reduced' : 'motion.play';
     button.dataset.i18nAria = key;
-    button.setAttribute('aria-label', text);
-    button.title = text;
-    label.dataset.i18n = off ? 'motion.off' : 'motion.on';
-    setText(label, TRANSLATIONS[document.documentElement.lang][label.dataset.i18n]);
+    button.setAttribute('aria-label', text(key));
+    button.title = text(key);
   }
   function apply() {
     // Follow the device by default; a deliberate local choice takes precedence.
-    const off = choice === 'paused' || (choice !== 'running' && motionQuery.matches);
-    document.documentElement.dataset.motion = off ? 'paused' : 'running';
-    render();
+    root.dataset.motion = choice ?? (motionQuery.matches ? 'paused' : 'running');
+    label();
     document.dispatchEvent(new Event('motionchange'));
   }
   button.hidden = false;
@@ -594,14 +486,184 @@ const TRANSLATIONS = {
     apply();
   });
   motionQuery.addEventListener('change', apply);
-  document.querySelector('.lang-toggle').addEventListener('click', render);
-  document.addEventListener('visibilitychange', () => {
-    document.documentElement.dataset.pageHidden = String(document.hidden);
-  });
+  document.addEventListener('langchange', label);
   apply();
 })();
 
-// ─── Education timeline — click to reveal degree detail ─────────────
+// ─── Bell on the inner pages ────────────────────────────────────
+// Tapping him toggles the cup; exploring a page always earns the reply.
+function react(page, sip = true) {
+  const pose = $('.comp .pose', page);
+  if (!pose) return;
+  pose.classList.toggle('sip', sip);
+  translate($('.sayb', page), `chapter.${page.id}.${sip ? 'reply' : 'note'}`);
+  play(pose, [{ rotate: '0deg' }, { rotate: '-5deg', offset: .4 }, { rotate: '0deg' }], { duration: 520 });
+}
+$$('.comp').forEach(button => {
+  button.disabled = false;
+  button.addEventListener('click', () => react(button.closest('.ch'), !$('.pose', button).classList.contains('sip')));
+});
+
+// ─── Nav marker ─────────────────────────────────────────────────
+// One marker glides to the current page, or to whatever is being pointed at.
+const markNav = (function initNav() {
+  const nav = $('.nav');
+  const marker = document.createElement('span');
+  marker.className = 'marker';
+  function mark(target) {
+    const link = target ?? $('[aria-current]', nav);
+    if (!link) return;
+    $$('a', nav).forEach(item => item.classList.toggle('at', item === link));
+    marker.style.transform = `translate(${link.offsetLeft}px, ${link.offsetTop}px)`;
+    marker.style.width = `${link.offsetWidth}px`;
+    marker.style.height = `${link.offsetHeight}px`;
+  }
+  nav.addEventListener('pointerover', event => {
+    const link = event.pointerType === 'mouse' && event.target.closest('a');
+    if (link) mark(link);
+  });
+  nav.addEventListener('pointerleave', () => mark());
+  new ResizeObserver(() => mark()).observe(nav);
+  document.addEventListener('langchange', () => mark());
+  return () => {
+    mark();
+    if (!marker.isConnected) nav.prepend(marker); // Placed after its first position, so it does not slide in on load.
+    const link = $('[aria-current]', nav);
+    if (nav.scrollWidth > nav.clientWidth + 4) nav.scrollTo({ left: link.offsetLeft - 40, behavior: allowsMotion() ? 'smooth' : 'instant' });
+  };
+})();
+
+// ─── Pages ──────────────────────────────────────────────────────
+// One page at a time. Without JavaScript the complete, linked CV stays readable.
+(function initPages() {
+  const pages = new Map($$('.ch').map(page => [page.id, page]));
+  let current = null;
+
+  function show(id, navigated = true) {
+    if (id === current || !pages.has(id)) return;
+    current = id;
+    settle();
+    pages.forEach((page, key) => page.classList.toggle('cur', key === id));
+    $$('.nav a').forEach(link => {
+      if (link.hash === `#${id}`) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    markNav();
+    const page = pages.get(id);
+    // Content, URL and focus update at once; motion never delays them.
+    if (navigated) {
+      scrollTo({ top: 0, behavior: 'instant' });
+      $('h1', page).focus({ preventScroll: true });
+      play(page, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 320 });
+    }
+    document.dispatchEvent(new CustomEvent('pagechange', { detail: { page } }));
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const id = link.hash.slice(1);
+    if (!pages.has(id)) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    show(id);
+  });
+  // Hash links, refresh, Back and Forward, and shared page URLs all work.
+  // Other hashes, such as the skip link's, leave the current page alone.
+  const follow = () => show(location.hash.slice(1) || 'home');
+  addEventListener('popstate', follow);
+  addEventListener('hashchange', follow);
+
+  root.classList.add('js');
+  const first = location.hash.slice(1);
+  show(pages.has(first) ? first : 'home', false);
+})();
+
+// ─── Thesis covers: every copy of the book shows the same side ──
+$$('.bookbtn').forEach((button, _, buttons) => {
+  button.disabled = false;
+  button.addEventListener('click', () => {
+    const turned = button.getAttribute('aria-pressed') !== 'true';
+    buttons.forEach(book => {
+      book.setAttribute('aria-pressed', String(turned));
+      $('.book', book).classList.toggle('turned', turned);
+    });
+  });
+});
+
+// ─── Feed me cold brew ──────────────────────────────────────────
+(function initFeeding() {
+  const hero = $('.hero');
+  const button = $('.hit', hero);
+  const note = $('.nt', hero);
+  const total = $('.total', hero);
+  const burst = $('.burst', hero);
+  const KEY = 'bell-cold-brews';
+  const saved = Number(preferences.get(KEY));
+  let count = Number.isSafeInteger(saved) && saved >= 0 ? saved : 0;
+
+  burst.append(...Array.from({ length: 8 }, () => $('.amb', hero).cloneNode(true)));
+  $$('.amb', burst).forEach(bean => bean.setAttribute('class', 'i'));
+
+  function render() {
+    total.textContent = new Intl.NumberFormat(root.lang).format(count);
+    translate($('.units', hero), count === 1 ? 'feed.cup' : 'feed.cups');
+    $('.pose', hero).classList.toggle('sip', count > 0);
+    // Rises with each cup but stops short of the words above it.
+    hero.style.setProperty('--lv', `${226 + Math.min(count, 10) * 6}px`);
+  }
+  function save() {
+    preferences.set(KEY, String(count));
+    translate($('.scope', hero), preferences.get(KEY) === String(count) ? 'feed.browser' : 'feed.session');
+  }
+
+  save();
+  render();
+  $('.tl', hero).hidden = false;
+  button.disabled = false;
+  document.addEventListener('langchange', render);
+
+  button.addEventListener('click', () => {
+    count = Math.min(count + 1, Number.MAX_SAFE_INTEGER);
+    save();
+    render();
+    const celebrate = [5, 10, 25].includes(count);
+    translate(note, `feed.note.${celebrate ? count : (count - 1) % 3 + 1}`);
+    // One delivery per tap: the cup arrives, Bell sips, the note answers, the count goes up.
+    play($('.rock', hero), [{ transform: 'none' }, { transform: 'translateY(-6px) rotate(-4deg)', offset: .4 }, { transform: 'rotate(2deg)', offset: .7 }, { transform: 'none' }], { duration: 640, easing: 'ease-out' });
+    play($('.dlv', hero), [{ opacity: 0, transform: 'translate(64px,70px) rotate(18deg)' }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .65 }, { opacity: 0, transform: 'translate(-40px,-16px) rotate(-8deg)' }], { duration: 700, easing: 'ease-out' });
+    play($('.plus1', hero), [{ opacity: 0, transform: 'translateY(14px) scale(.8)' }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .65 }, { opacity: 0, transform: 'translateY(-30px)' }], { duration: 900, easing: 'ease-out' });
+    play(note, [{ opacity: .3, transform: 'translateY(8px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 420 });
+    play(total, [{ transform: 'scale(1.45)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
+    if (celebrate) [...burst.children].forEach((bean, i) => {
+      const angle = i / 8 * Math.PI * 2;
+      play(bean, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, offset: .2 }, { opacity: 0, transform: `translate(${Math.cos(angle) * 200}px, ${Math.sin(angle) * 180}px) rotate(${i * 55}deg)` }], { duration: 1100, delay: i * 14, easing: 'ease-out' });
+    });
+  });
+})();
+
+// ─── Water tilts after the mouse, then settles ──────────────────
+(function initSlosh() {
+  const hero = $('.hero');
+  let goal = 0, tilt = 0, speed = 0, sloshing = false;
+  function step() {
+    speed = (speed + (goal - tilt) * .014) * .95;
+    tilt += speed;
+    if (!allowsMotion()) goal = tilt = speed = 0;
+    hero.style.setProperty('--tilt', `${tilt.toFixed(2)}px`);
+    sloshing = Math.abs(speed) + Math.abs(goal - tilt) > .06;
+    if (sloshing) requestAnimationFrame(step);
+  }
+  function aim(value) {
+    if (!allowsMotion()) return;
+    goal = value;
+    if (!sloshing) { sloshing = true; requestAnimationFrame(step); }
+  }
+  hero.addEventListener('pointermove', event => { if (event.pointerType === 'mouse') aim((event.clientX / innerWidth - .5) * -26); });
+  hero.addEventListener('pointerleave', () => aim(0));
+})();
+
+// ─── Interim: chapter bodies not rebuilt yet ────────────────────
 (function initEduTimeline() {
   const timeline = document.querySelector('.edu-timeline');
   const list     = document.querySelector('.edu-list');
@@ -633,56 +695,6 @@ const TRANSLATIONS = {
   activate('phd'); // default: show PhD on load
 })();
 
-// ─── Publication items — staggered entrance ──────────────────────────
-//
-// Fires when pub-list enters view. Delays each item by 65ms,
-// starting at 530ms so items appear just as the section finishes its
-// 500ms scroll-reveal fade.
-//
-(function initPubStagger() {
-  const list = document.querySelector('.pub-list');
-  if (!list) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const items = list.querySelectorAll('.pub-item');
-
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      items.forEach((item, i) => {
-        item.style.animationDelay = `${530 + i * 65}ms`;
-        item.classList.add('pub-item--entering');
-      });
-      obs.unobserve(e.target);
-    });
-  }, { threshold: 0.1 });
-
-  obs.observe(list);
-})();
-
-// ─── Research keyword pills — staggered entrance ─────────────────────
-(function initKwStagger() {
-  const cloud = document.getElementById('kw-cloud');
-  if (!cloud) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const pills = cloud.querySelectorAll('.kw-pill');
-
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      pills.forEach((pill, i) => {
-        pill.style.animationDelay = `${i * 40}ms`;
-        pill.classList.add('kw-pill--entering');
-      });
-      obs.unobserve(e.target);
-    });
-  }, { threshold: 0.3 });
-
-  obs.observe(cloud);
-})();
-
-// ─── Research keyword cloud ──────────────────────────────────────────
 (function initKwCloud() {
   const cloud = document.getElementById('kw-cloud');
   const panel = document.getElementById('kw-desc-panel');
@@ -723,284 +735,17 @@ const TRANSLATIONS = {
   choose(null);
 })();
 
-// Each chapter keeps its detail local and lets Bell react to exploration.
-// This setup runs after the dictionaries and chapter navigation are ready.
-document.addEventListener('DOMContentLoaded', () => {
-  const reader = document.querySelector('.story-reader');
-  if (!reader) return;
-  const timers = new WeakMap();
-  function react(section, toggle = false) {
-    const companion = section.querySelector('.chapter-companion');
-    if (!companion) return;
-    const coffee = toggle ? !companion.classList.contains('is-coffee') : true;
-    companion.classList.toggle('is-coffee', coffee);
-    const note = companion.querySelector('.chapter-note');
-    const key = `chapter.${section.id}.${coffee ? 'reply' : 'note'}`;
-    note.dataset.i18n = key;
-    setText(note, TRANSLATIONS[document.documentElement.lang]?.[key] || TRANSLATIONS.en[key]);
-    clearTimeout(timers.get(companion));
-    companion.classList.remove('is-reacting');
-    requestAnimationFrame(() => {
-      companion.classList.add('is-reacting');
-      timers.set(companion, setTimeout(() => companion.classList.remove('is-reacting'), 700));
-    });
-  }
-  reader.querySelectorAll('.chapter-bell').forEach(button => {
-    button.disabled = false;
-    button.addEventListener('click', () => react(button.closest('.section'), true));
-  });
-  reader.addEventListener('click', event => {
-    if (event.target.closest('.edu-tl-col, .kw-field')) react(event.target.closest('.section'));
-  });
-  reader.addEventListener('toggle', event => {
-    if (event.target.matches('details[open]')) react(event.target.closest('.section'));
-  }, true);
 
-  const copyButton = reader.querySelector('.copy-email');
-  copyButton.hidden = false;
-  copyButton.addEventListener('click', async () => {
-    let key = 'chapter.copied';
-    try { await navigator.clipboard.writeText('punyawee@ahlab.org'); }
-    catch { key = 'chapter.copy.fail'; }
-    const status = reader.querySelector('.copy-status');
-    status.dataset.i18n = key;
-    setText(status, TRANSLATIONS[document.documentElement.lang]?.[key] || TRANSLATIONS.en[key]);
-    react(document.getElementById('connect'));
-  });
-
-  // Printing should include the entire CV, including closed disclosures.
-  let printState = [];
-  window.addEventListener('beforeprint', () => {
-    printState = [...reader.querySelectorAll('details')].map(detail => ({ detail, open: detail.open, name: detail.getAttribute('name') }));
-    printState.forEach(({detail}) => { detail.removeAttribute('name'); detail.open = true; });
-  });
-  window.addEventListener('afterprint', () => {
-    printState.forEach(({detail, open, name}) => { detail.open = open; if (name) detail.setAttribute('name', name); });
-    printState = [];
-  });
+$('.stage').addEventListener('click', event => {
+  if (event.target.closest('.edu-tl-col, .kw-field')) react(event.target.closest('.ch'));
 });
-
-// One topic at a time. Without JavaScript the complete, linked CV stays readable.
-(function initCoffeeStories() {
-  const home = document.querySelector('.cafe-home');
-  const reader = document.querySelector('.story-reader');
-  const navigation = document.querySelector('.reader-navigation');
-  const sections = Array.from(reader.querySelectorAll('.section[id]'));
-  const topicLinks = Array.from(navigation.querySelectorAll('[data-story-link]'));
-  let returnTarget = null;
-  let activeTopic;
-  let entrance;
-
-  function showTopic(id, focus = true) {
-    const selected = sections.find(section => section.id === id);
-    const nextTopic = selected?.id || 'home';
-    if (nextTopic === activeTopic) return;
-    activeTopic = nextTopic;
-    entrance?.cancel();
-    home.hidden = Boolean(selected);
-    reader.hidden = !selected;
-    sections.forEach(section => { section.hidden = section !== selected; });
-    topicLinks.forEach(link => {
-      if (link.hash === `#${id}`) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-    document.getElementById('chapter-picker').value = selected ? id : 'research';
-    document.body.classList.toggle('reading-story', Boolean(selected));
-    if (focus) {
-      const target = selected?.querySelector('h2') || returnTarget || document.getElementById('cafe-heading');
-      if (selected) target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-      // A new topic starts at its heading; no long animated trip through the CV.
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-    // Content and focus update immediately; motion never delays navigation.
-    if (focus && allowsMotion() && Element.prototype.animate) {
-      entrance = (selected || home).animate([
-        { opacity: 0, transform: 'translateY(12px)' },
-        { opacity: 1, transform: 'translateY(0)' }
-      ], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
-    }
-    document.dispatchEvent(new CustomEvent('chapterchange', { detail: { section: selected } }));
-  }
-  document.addEventListener('motionchange', () => entrance?.cancel());
-
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[data-story-link]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (home.contains(link)) returnTarget = link;
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    showTopic(link.hash.slice(1));
-  });
-  // Hash links, refresh, browser Back/Forward, and shared section URLs all work.
-  window.addEventListener('popstate', () => showTopic(location.hash.slice(1)));
-  window.addEventListener('hashchange', () => showTopic(location.hash.slice(1)));
-  document.getElementById('chapter-picker').addEventListener('change', event => {
-    navigation.querySelector('a[href="#' + event.target.value + '"]').click();
-  });
-  navigation.hidden = false;
-  document.body.classList.add('story-enhanced');
-  showTopic(location.hash.slice(1), false);
-
-  const character = document.querySelector('.bell-character');
-  const scene = document.querySelector('.bell-scene');
-  const note = document.getElementById('bell-note');
-  const tally = document.getElementById('brew-count');
-  const total = tally.querySelector('.brew-total');
-  const units = tally.querySelector('[data-i18n]');
-  const scope = tally.querySelector('.brew-scope');
-  const storageKey = 'bell-cold-brews';
-  const saved = Number(preferences.get(storageKey));
-  let count = Number.isSafeInteger(saved) && saved >= 0 ? saved : 0;
-  let reactions = [];
-
-  function translate(element, key) {
-    element.dataset.i18n = key;
-    setText(element, TRANSLATIONS[document.documentElement.lang]?.[key] || TRANSLATIONS.en[key]);
-  }
-
-  function renderCount() {
-    total.textContent = new Intl.NumberFormat(document.documentElement.lang).format(count);
-    translate(units, count === 1 ? 'feed.cup' : 'feed.cups');
-    scene.classList.toggle('has-coffee', count > 0);
-  }
-
-  function saveCount() {
-    preferences.set(storageKey, String(count));
-    translate(scope, preferences.get(storageKey) === String(count) ? 'feed.browser' : 'feed.session');
-  }
-
-  function stopReaction() {
-    reactions.forEach(animation => animation.cancel());
-    reactions = [];
-  }
-
-  saveCount();
-  renderCount();
-  tally.hidden = false;
-  character.disabled = false;
-  character.addEventListener('click', () => {
-    count = Math.min(count + 1, Number.MAX_SAFE_INTEGER);
-    saveCount();
-    renderCount();
-    const moment = [5, 10, 25].includes(count) ? count : ((count - 1) % 3) + 1;
-    translate(note, `feed.note.${moment}`);
-    stopReaction();
-    // A single, interruptible delivery per click; rapid taps still count every cup.
-    if (!allowsMotion() || !Element.prototype.animate) return;
-    const portrait = character.querySelector('.bell-portrait');
-    reactions = [
-      portrait.animate([
-        { transform: 'rotate(0deg)' },
-        { transform: 'translateY(-5px) rotate(-4deg)', offset: .4 },
-        { transform: 'rotate(2deg)', offset: .7 },
-        { transform: 'rotate(0deg)' }
-      ], { duration: 620, easing: 'ease-out' }),
-      character.querySelector('.brew-delivery').animate([
-        { opacity: 0, transform: 'translate(40px, 48px) rotate(18deg)' },
-        { opacity: 1, offset: .2 },
-        { opacity: 1, offset: .65 },
-        { opacity: 0, transform: 'translate(0, -10px) rotate(-8deg)' }
-      ], { duration: 650, easing: 'ease-out' }),
-      character.querySelector('.brew-plus').animate([
-        { opacity: 0, transform: 'translateY(12px) scale(.8)' },
-        { opacity: 1, offset: .2 },
-        { opacity: 1, offset: .65 },
-        { opacity: 0, transform: 'translateY(-24px) scale(1)' }
-      ], { duration: 850, easing: 'ease-out' }),
-      note.closest('.bell-note').animate([
-        { opacity: .35, transform: 'translateY(6px) scale(.97)' },
-        { opacity: 1, transform: 'translateY(0) scale(1)' }
-      ], {duration: 380, easing: 'cubic-bezier(.16,1,.3,1)'}),
-      total.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}], {duration:380,easing:'ease-out'})
-    ];
-    if ([5, 10, 25].includes(count)) {
-      character.querySelectorAll('.brew-bean').forEach((bean, index) => {
-        const angle = (index / 8) * Math.PI * 2;
-        const x = Math.cos(angle) * 85;
-        const y = Math.sin(angle) * 75;
-        reactions.push(bean.animate([
-          {opacity:0,transform:'translate(0, 0) scale(.4)'},
-          {opacity:1,offset:.2},
-          {opacity:0,transform:`translate(${x}px, ${y}px) rotate(${index * 55}deg) scale(1)`}
-        ], {duration:850,delay:index*12,easing:'ease-out'}));
-      });
-    }
-  });
-  document.querySelector('.lang-toggle').addEventListener('click', renderCount);
-  document.addEventListener('motionchange', stopReaction);
-})();
-
-// Editorial chapter interactions: immediate state changes, optional short motion.
-document.addEventListener('DOMContentLoaded', () => {
-  const animations = new Set();
-  function stop() {
-    animations.forEach(animation => animation.cancel());
-    animations.clear();
-  }
-  function animate(element, frames, options = {}) {
-    if (!element || !allowsMotion() || !Element.prototype.animate || document.hidden) return;
-    const animation = element.animate(frames, {
-      duration: 360, easing: 'cubic-bezier(.16,1,.3,1)', ...options
-    });
-    animations.add(animation);
-    animation.finished.then(() => animations.delete(animation), () => animations.delete(animation));
-  }
-  function enter(section) {
-    stop();
-    if (!section?.matches('.editorial-chapter')) return;
-    const elements = section.querySelectorAll('.paper-entry:not([hidden]), .edu-tl-col, .edu-list, .role-entry, .about-real, .about-chapter, .personality-entry');
-    elements.forEach((element, index) => animate(element, [
-      { opacity: .35, transform: 'translateY(14px)' },
-      { opacity: 1, transform: 'translateY(0)' }
-    ], { delay: Math.min(index * 45, 180), duration: 400 }));
-  }
-  document.addEventListener('chapterchange', event => enter(event.detail.section));
-  document.addEventListener('motionchange', stop);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-
-  const papers = [...document.querySelectorAll('.paper-entry')];
-  const filters = [...document.querySelectorAll('.paper-filter')];
-  const result = document.querySelector('.paper-result');
-  function describePapers() {
-    const lang = document.documentElement.lang;
-    result.textContent = TRANSLATIONS[lang]['papers.count'].replace('{count}', papers.filter(paper => !paper.hidden).length);
-  }
-  filters.forEach(button => button.addEventListener('click', () => {
-    if (button.getAttribute('aria-pressed') === 'true') return;
-    stop();
-    const positions = new Map(papers.filter(paper => !paper.hidden).map(paper => [paper, paper.getBoundingClientRect()]));
-    filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
-    papers.forEach(paper => { paper.hidden = button.dataset.era !== 'all' && paper.dataset.era !== button.dataset.era; });
-    describePapers();
-    papers.filter(paper => !paper.hidden).forEach(paper => {
-      const before = positions.get(paper);
-      const after = paper.getBoundingClientRect();
-      animate(paper, [
-        { opacity: before ? 1 : .25, transform: before ? `translate(${before.left - after.left}px, ${before.top - after.top}px)` : 'translateY(10px)' },
-        { opacity: 1, transform: 'translate(0, 0)' }
-      ]);
-    });
-  }));
-  document.querySelector('.paper-tools').hidden = false;
-  document.querySelector('.lang-toggle').addEventListener('click', describePapers);
-  describePapers();
-
-  document.addEventListener('degreechange', event => {
-    stop();
-    animate(event.target.querySelector('.edu-item.edu-visible'), [
-      { opacity: .3, transform: 'translateX(14px)' },
-      { opacity: 1, transform: 'translateX(0)' }
-    ]);
-  });
-  document.querySelector('.story-reader').addEventListener('toggle', event => {
-    if (!event.target.matches('.editorial-chapter details[open]') || event.target.closest('.section').hidden) return;
-    const artwork = event.target.querySelector('.persona-art svg, .about-symbol svg, .career-year');
-    animate(artwork, [
-      { transform: 'translateY(0) rotate(0deg)' },
-      { transform: 'translateY(-4px) rotate(-3deg)', offset: .4 },
-      { transform: 'translateY(0) rotate(0deg)' }
-    ], { duration: 420 });
-  }, true);
-  enter(document.querySelector('.editorial-chapter:not([hidden])'));
+$('.stage').addEventListener('toggle', event => {
+  if (event.target.matches('details[open]') && event.target.closest('.ch.cur')) react(event.target.closest('.ch'));
+}, true);
+$('.copy-email').hidden = false;
+$('.copy-email').addEventListener('click', async () => {
+  let key = 'chapter.copied';
+  try { await navigator.clipboard.writeText('punyawee@ahlab.org'); } catch { key = 'chapter.copy.fail'; }
+  translate($('.copy-status'), key);
+  react($('#connect'));
 });
